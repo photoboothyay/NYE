@@ -113,14 +113,22 @@ video.mirror{transform:scaleX(-1)}
   background-image:radial-gradient(circle at 30% 20%,#3a1f2b 0%,transparent 55%),radial-gradient(circle at 80% 85%,#3b2a12 0%,transparent 50%),linear-gradient(160deg,#18151d,#0d0d0f)}
 body.shooting .idle{display:none}
 .tap-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
-  padding:34px 64px;border-radius:999px;background:rgba(255,91,69,.92);color:#fff;
-  font-size:clamp(34px,6vw,64px);font-weight:900;letter-spacing:-.01em;white-space:nowrap;
-  box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.18);animation:breathe 2.4s ease-in-out infinite}
-.tap-start:active{transform:translate(-50%,-50%) scale(.96)}
-@keyframes breathe{0%,100%{box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.18)}50%{box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 22px rgba(255,255,255,.06)}}
+  padding:34px 68px;border-radius:999px;color:#fff;white-space:nowrap;
+  font-size:clamp(34px,6vw,66px);font-weight:900;letter-spacing:.01em;
+  background:linear-gradient(180deg,#7dff9f 0%,#2bf062 38%,#12c944 70%,#0ca536 100%);
+  border:2px solid #0b8f2f;
+  text-shadow:0 -1px 0 rgba(255,255,255,.45),0 3px 0 #0a7d29,0 5px 10px rgba(0,0,0,.35);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.65),inset 0 -8px 0 rgba(0,0,0,.18),
+             0 10px 0 #097a27,0 22px 44px rgba(0,0,0,.5);
+  transition:transform .08s,box-shadow .08s}
+.tap-start::after{content:"";position:absolute;inset:-14px;border-radius:999px;border:4px solid rgba(43,240,98,.55);
+  animation:ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.12)}}
+.tap-start:active{transform:translate(-50%,calc(-50% + 8px));
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.18),0 2px 0 #097a27,0 8px 20px rgba(0,0,0,.45)}
 .idle .waiting-note{position:absolute;left:50%;top:calc(50% + 90px);transform:translateX(-50%);color:#fff;font-weight:700;
   background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;font-size:15px}
-.gear{margin-left:auto}
+.gear{position:absolute;z-index:3;top:calc(14px + var(--sat));right:calc(14px + var(--sar))}
 /* settings */
 .modal{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px;width:100%;max-width:560px;max-height:calc(100dvh - 40px);
@@ -135,6 +143,18 @@ body.shooting .idle{display:none}
 .pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
 .pick-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid transparent}
 .pick-grid img:active{border-color:var(--accent)}
+.line-box{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.line-box b{font-size:16px}
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.set-grid label,.set-row{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:600}
+.set-row.inline{flex-direction:row;align-items:center;justify-content:space-between;color:var(--text);font-size:16px}
+select.field{-webkit-appearance:none;appearance:none;padding:12px 14px;font-size:16px}
+input[type=color]{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px}
+.set-row.inline input[type=color]{width:90px}
+input[type=range]{width:100%;accent-color:var(--accent);height:30px}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row span{min-width:52px;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.foot-preview{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
 .err{color:#ff8b7a;font-size:15px;min-height:20px;text-align:center}
 .ctl-group{flex:1 1 0;display:flex}
 .ctl-group.right{justify-content:flex-end}
@@ -160,8 +180,6 @@ body.shooting .idle{display:none}
   .ctl-group{flex:1 1 100%;justify-content:center!important}
   .booth-controls .shutter{order:3}
 }
-.tap-play{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;z-index:7;
-  background:var(--accent);color:#fff;font-size:22px;font-weight:800;padding:22px 34px;border-radius:20px}
 
 /* ---------- Overlays ---------- */
 .countdown{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -275,6 +293,9 @@ body.shooting .idle{display:none}
   <div id="boothLive" class="live hidden">
     <video id="remoteVideo" playsinline webkit-playsinline autoplay muted></video>
     <div id="idle" class="idle">
+      <button id="gearBtn" class="icon-btn gear" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
       <button id="tapStart" class="tap-start">Tap to Start</button>
       <div id="idleNote" class="waiting-note hidden">Waiting for video…</div>
       <div class="booth-controls">
@@ -291,13 +312,6 @@ body.shooting .idle{display:none}
           </div>
         </div>
       </div>
-    </div>
-    <div class="topbar">
-      <div id="boothPill" class="pill ok">Live</div>
-      <div class="badge">ROOM <span id="codeBadge">----</span></div>
-      <button id="gearBtn" class="icon-btn gear" aria-label="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </button>
     </div>
     <div id="boothBanner" class="banner"></div>
   </div>
@@ -334,12 +348,42 @@ body.shooting .idle{display:none}
       <div id="bgPickGrid" class="pick-grid"></div>
       <button id="bgReset" class="btn">Use Default Background</button>
 
-      <h4>Text at the bottom of the photo strip</h4>
-      <input id="line1Input" class="field" type="text" maxlength="40" placeholder="Line 1 (e.g. Sarah &amp; Tom)">
-      <input id="line2Input" class="field" type="text" maxlength="50" placeholder="Line 2 (blank = today's date)">
+      <h4>Photo strip</h4>
+      <label class="set-row inline">Strip background color<input id="paperColor" type="color"></label>
+      <div class="line-box">
+        <b>Text line 1</b>
+        <input id="line1Input" class="field" type="text" maxlength="50" placeholder="Line 1 (blank = PHOTOBOOTH)">
+        <div class="set-grid">
+          <label>Color<input id="l1Color" type="color"></label>
+          <label>Font<select id="l1Font" class="field font-select"></select></label>
+          <label>Style<select id="l1Style" class="field">
+            <option value="normal">Regular</option><option value="bold">Bold</option>
+            <option value="italic">Italic</option><option value="bold-italic">Bold Italic</option>
+          </select></label>
+          <label>Size<div class="range-row"><input id="l1Size" type="range" min="14" max="140" step="1"><span id="l1SizeVal"></span></div></label>
+        </div>
+      </div>
+      <div class="line-box">
+        <b>Text line 2</b>
+        <input id="line2Input" class="field" type="text" maxlength="50" placeholder="Line 2 (blank = today's date)">
+        <div class="set-grid">
+          <label>Color<input id="l2Color" type="color"></label>
+          <label>Font<select id="l2Font" class="field font-select"></select></label>
+          <label>Style<select id="l2Style" class="field">
+            <option value="normal">Regular</option><option value="bold">Bold</option>
+            <option value="italic">Italic</option><option value="bold-italic">Bold Italic</option>
+          </select></label>
+          <label>Size<div class="range-row"><input id="l2Size" type="range" min="14" max="140" step="1"><span id="l2SizeVal"></span></div></label>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:13px">Preview of the bottom of the strip:</p>
+      <canvas id="footPreview" class="foot-preview"></canvas>
+
+      <h4>Show finished photos for</h4>
+      <div class="range-row"><input id="showSecs" type="range" min="0" max="20" step="1"><span id="showSecsVal"></span></div>
 
       <h4>Saved photos</h4>
-      <button id="galleryBtn" class="btn">Open Saved Photos (<span id="galCount">0</span>)</button>
+      <button id="galleryBtn" class="btn"><span>Open Saved Photos (<span id="galCount">0</span>)</span></button>
 
       <h4>Booth</h4>
       <button id="exitBoothBtn" class="btn">Exit Booth</button>
@@ -499,47 +543,78 @@ function drawCover(ctx, src, dx, dy, dw, dh, mirror) {
   else ctx.drawImage(src, cx, cy, cw, ch, dx, dy, dw, dh);
   ctx.restore();
 }
-function fitFont(ctx, text, weight, size, maxW, font) {
-  let px = size;
-  do { ctx.font = `${weight} ${px}px ${font}`; px -= 2; } while (px > 10 && ctx.measureText(text).width > maxW);
+const FONTS = [
+  ['Helvetica Neue', '"Helvetica Neue", Helvetica, Arial, sans-serif'],
+  ['Avenir Next', '"Avenir Next", Avenir, "Helvetica Neue", sans-serif'],
+  ['Futura', 'Futura, "Trebuchet MS", sans-serif'],
+  ['Gill Sans', '"Gill Sans", "Gill Sans MT", sans-serif'],
+  ['Optima', 'Optima, Candara, sans-serif'],
+  ['Georgia', 'Georgia, serif'],
+  ['Times New Roman', '"Times New Roman", Times, serif'],
+  ['Baskerville', 'Baskerville, "Baskerville Old Face", serif'],
+  ['Didot', 'Didot, "Bodoni 72", serif'],
+  ['Palatino', 'Palatino, "Palatino Linotype", serif'],
+  ['Copperplate', 'Copperplate, "Copperplate Gothic Light", serif'],
+  ['American Typewriter', '"American Typewriter", "Courier New", monospace'],
+  ['Courier New', '"Courier New", Courier, monospace'],
+  ['Marker Felt', '"Marker Felt", "Comic Sans MS", cursive'],
+  ['Chalkboard SE', '"Chalkboard SE", "Comic Sans MS", cursive'],
+  ['Noteworthy', 'Noteworthy, "Comic Sans MS", cursive'],
+  ['Bradley Hand', '"Bradley Hand", cursive'],
+  ['Snell Roundhand', '"Snell Roundhand", "Brush Script MT", cursive'],
+  ['Zapfino', 'Zapfino, "Snell Roundhand", cursive']
+];
+const fontStack = name => (FONTS.find(f => f[0] === name) || FONTS[0])[1];
+function fontCss(L, px) {
+  const italic = L.style === 'italic' || L.style === 'bold-italic' ? 'italic' : 'normal';
+  const weight = L.style === 'bold' || L.style === 'bold-italic' ? 700 : 400;
+  return `${italic} ${weight} ${px}px ${fontStack(L.font)}`;
 }
-function drawFooter(ctx, W, top, foot) {
-  const font = '-apple-system, "Helvetica Neue", Arial, sans-serif';
+// Footer height (in px) for a given scale; strip width 1200 = scale 1
+function footerHeight(scale) {
+  return Math.round((44 + settings.l1.size * 1.3 + 14 + settings.l2.size * 1.3 + 44) * scale);
+}
+function drawFooter(ctx, W, top, scale) {
   const line1 = (settings.line1 || '').trim() || 'PHOTOBOOTH';
   const line2 = (settings.line2 || '').trim() ||
     new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#1d1b18';
-  fitFont(ctx, line1, 800, Math.round(foot * 0.24), W * 0.9, font);
-  ctx.fillText(line1, W / 2, top + foot * 0.40);
-  ctx.fillStyle = '#6f6a61';
-  fitFont(ctx, line2, 600, Math.round(foot * 0.14), W * 0.9, font);
-  ctx.fillText(line2, W / 2, top + foot * 0.70);
+  const lines = [[line1, settings.l1], [line2, settings.l2]];
+  let y = top + 44 * scale;
+  lines.forEach(([text, L], i) => {
+    let px = Math.round(L.size * scale);
+    ctx.font = fontCss(L, px);
+    while (px > 8 && ctx.measureText(text).width > W * 0.9) { px -= 2; ctx.font = fontCss(L, px); }
+    const h = L.size * 1.3 * scale;
+    ctx.fillStyle = L.color;
+    ctx.fillText(text, W / 2, y + h / 2);
+    y += h + (i === 0 ? 14 * scale : 0);
+  });
   ctx.restore();
 }
 function compose(shots, mode) {
   const c = document.createElement('canvas'), ctx = c.getContext('2d');
-  const PAPER = '#fbf8f2';
+  const PAPER = settings.paper;
   if (mode === 'single') {
     const s = shots[0];
     let [w, h] = srcSize(s.src);
     const k = Math.min(1, 2400 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
-    const b = Math.round(Math.min(w, h) * 0.045), foot = Math.round(b * 2.8);
+    const b = Math.round(Math.min(w, h) * 0.045), scale = (w + 2 * b) / 1200, foot = footerHeight(scale);
     c.width = w + 2 * b; c.height = h + b + foot;
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, c.width, c.height);
     drawCover(ctx, s.src, b, b, w, h, s.mirror);
-    drawFooter(ctx, c.width, b + h, foot);
+    drawFooter(ctx, c.width, b + h, scale);
   } else {
     const [w0, h0] = srcSize(shots[0].src), portrait = h0 > w0;
-    const W = 1200, pad = 56, fw = W - 2 * pad, fh = Math.round(portrait ? fw : fw * 3 / 4), gap = 36, foot = 260;
+    const W = 1200, pad = 56, fw = W - 2 * pad, fh = Math.round(portrait ? fw : fw * 3 / 4), gap = 36, foot = footerHeight(1);
     c.width = W; c.height = pad + 4 * fh + 3 * gap + foot;
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, c.width, c.height);
     shots.forEach((s, i) => {
       const y = pad + i * (fh + gap);
       drawCover(ctx, s.src, pad, y, fw, fh, s.mirror);
     });
-    drawFooter(ctx, W, pad + 4 * fh + 3 * gap, foot);
+    drawFooter(ctx, W, pad + 4 * fh + 3 * gap, 1);
   }
   return c;
 }
@@ -629,6 +704,14 @@ $('#flipBtn').addEventListener('click', async () => {
   catch (e) { cam.facing = prev; try { await startCamera(); } catch (_) {} toast('Could not switch camera'); }
   cam.flipping = false;
 });
+async function useBackCamera() {
+  if (cam.facing === 'environment' || cam.flipping) return;
+  cam.flipping = true;
+  const prev = cam.facing; cam.facing = 'environment';
+  try { await startCamera(); camSend({ t: 'facing', f: cam.facing }); }
+  catch (e) { cam.facing = prev; try { await startCamera(); } catch (_) {} }
+  cam.flipping = false;
+}
 $('#camShutter').addEventListener('click', () => { camSend({ t: 'trigger' }); });
 
 function camSend(m) { if (cam.conn && cam.conn.open) { try { cam.conn.send(m); } catch (e) {} } }
@@ -705,9 +788,9 @@ function onCamData(m) {
     case 'count':  if (m.n) view($('#camResult'), false); showCount(m.n); break;
     case 'flash':  flash(); break;
     case 'snap':   captureAndSend(m.id); break;
+    case 'useBack': useBackCamera(); break;
     case 'status': $('#camBanner').textContent = m.text || ''; break;
     case 'img': {
-      if (m.i === 0 && String(m.id).startsWith('final')) toast('Receiving photo from the booth…');
       const url = takeChunk(m);
       if (url && String(m.id).startsWith('final')) showCamResult(url);
       break;
@@ -738,7 +821,22 @@ $('#camClose').addEventListener('click', () => view($('#camResult'), false));
 /* =====================================================================
    BOOTH DISPLAY MODE (iPad)
    ===================================================================== */
-const settings = { line1: localStorage.getItem('pb-line1') || '', line2: localStorage.getItem('pb-line2') || '' };
+const DEFAULT_SETTINGS = {
+  line1: '', line2: '', paper: '#fbf8f2', showSecs: 15,
+  l1: { color: '#1d1b18', font: 'Helvetica Neue', style: 'bold', size: 62 },
+  l2: { color: '#6f6a61', font: 'Helvetica Neue', style: 'normal', size: 34 }
+};
+const settings = (() => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('pb-settings') || '{}'); } catch (e) {}
+  const st = Object.assign({}, DEFAULT_SETTINGS, saved);
+  st.l1 = Object.assign({}, DEFAULT_SETTINGS.l1, saved.l1);
+  st.l2 = Object.assign({}, DEFAULT_SETTINGS.l2, saved.l2);
+  if (!saved.line1 && localStorage.getItem('pb-line1')) st.line1 = localStorage.getItem('pb-line1');   // older versions
+  if (!saved.line2 && localStorage.getItem('pb-line2')) st.line2 = localStorage.getItem('pb-line2');
+  return st;
+})();
+const saveSettings = () => { try { localStorage.setItem('pb-settings', JSON.stringify(settings)); } catch (e) {} };
 const booth = { peer: null, conn: null, call: null, code: '', facing: 'environment', mode: 'strip', delay: +(localStorage.getItem('pb-delay') || 5),
                 busy: false, abort: false, live: false, pending: {}, attempts: 0, result: null, resultUrl: null };
 
@@ -769,7 +867,7 @@ function openBooth(code) {
     if (booth.peer !== peer) return;
     booth.attempts = 0;
     localStorage.setItem('pb-booth-code', code);
-    $('#codeBig').textContent = code; $('#codeBadge').textContent = code;
+    $('#codeBig').textContent = code;
     boothMsg('Waiting for camera…');
     if (!booth.live) showBoothWait();
   });
@@ -909,6 +1007,7 @@ async function startSession() {
   if (!$('#remoteVideo').videoWidth) { view($('#idleNote'), true); setTimeout(() => view($('#idleNote'), false), 2500); return; }
   booth.busy = true; booth.abort = false;
   document.body.classList.add('shooting');
+  boothSend({ t: 'useBack' });              // every session uses the iPhone's back camera
   const mode = booth.mode, total = mode === 'strip' ? 4 : 1;
   const shots = [];
   try {
@@ -952,8 +1051,7 @@ async function startSession() {
   }
 }
 
-/* ---------- Auto finish: show 15 s → send to iPhone → save on iPad → reset ---------- */
-const SHOW_SECONDS = 15;
+/* ---------- Auto finish: show N s → save on iPad → send to iPhone → reset ---------- */
 let autoTimer = null;
 
 function showBoothResult(blob, canvas) {
@@ -961,14 +1059,15 @@ function showBoothResult(blob, canvas) {
   booth.resultUrl = URL.createObjectURL(blob);
   booth.result = { blob, canvas, name: fileName() };
   booth.showing = true;
+  const secs = Math.max(0, Math.min(20, +settings.showSecs || 0));
+  if (secs === 0) { finishResult(); return; }        // 0 = don't show, just save
   $('#boothResultImg').src = booth.resultUrl;
   view($('#boothResult'), true);
 
-  // progress bar + seconds left
   const bar = $('#autoBar'), status = $('#autoStatus');
   bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth;
-  bar.style.transition = `transform ${SHOW_SECONDS}s linear`; bar.style.transform = 'scaleX(0)';
-  let left = SHOW_SECONDS;
+  bar.style.transition = `transform ${secs}s linear`; bar.style.transform = 'scaleX(0)';
+  let left = secs;
   status.textContent = `Saving in ${left}s…`;
   clearInterval(autoTimer);
   autoTimer = setInterval(() => {
@@ -980,16 +1079,13 @@ function showBoothResult(blob, canvas) {
 }
 
 async function finishResult() {
-  const r = booth.result, status = $('#autoStatus');
-  status.textContent = 'Saving…';
-  let saved = false, sent = false;
-  try { await galleryAdd(r.blob, r.name); saved = true; } catch (e) { console.warn('save failed', e); }
+  const r = booth.result;
+  $('#autoStatus').textContent = 'Saving…';
+  try { await galleryAdd(r.blob, r.name); } catch (e) { console.warn('save failed', e); }
   if (booth.conn && booth.conn.open) {
-    status.textContent = 'Sending to iPhone…';
-    try { await sendImage(booth.conn, 'final' + Date.now().toString(36), r.canvas.toDataURL('image/jpeg', 0.9)); sent = true; }
+    try { await sendImage(booth.conn, 'final' + Date.now().toString(36), r.canvas.toDataURL('image/jpeg', 0.9)); }
     catch (e) { console.warn('send failed', e); }
   }
-  toast([saved ? 'Saved on iPad ✓' : 'iPad save failed', sent ? 'Sent to iPhone ✓' : 'iPhone not connected'].join(' · '));
   resetForNext();
 }
 
@@ -1000,7 +1096,6 @@ function resetForNext() {
   $('#modeSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.mode === 'strip'));
   if (!booth.live) showBoothWait();
 }
-function closeResult() { /* results now close themselves */ }
 
 /* ---------- On-iPad gallery (IndexedDB – saved silently, no prompts) ---------- */
 const DB_NAME = 'photobooth', STORE = 'photos', SETTINGS = 'settings';
@@ -1089,8 +1184,51 @@ $('#pinInput').addEventListener('input', e => {
 $('#pinCancel').addEventListener('click', () => { $('#pinInput').blur(); view($('#pinModal'), false); });
 
 let pickUrls = [];
-async function openSettings() {
+document.querySelectorAll('.font-select').forEach(sel => {
+  sel.innerHTML = FONTS.map(([n, stack]) => `<option value="${n}" style="font-family:${stack.replace(/"/g, "'")}">${n}</option>`).join('');
+});
+function fillSettingsForm() {
   $('#line1Input').value = settings.line1; $('#line2Input').value = settings.line2;
+  $('#paperColor').value = settings.paper;
+  ['l1', 'l2'].forEach(k => {
+    const L = settings[k];
+    $('#' + k + 'Color').value = L.color; $('#' + k + 'Font').value = L.font;
+    $('#' + k + 'Style').value = L.style; $('#' + k + 'Size').value = L.size;
+    $('#' + k + 'SizeVal').textContent = L.size;
+  });
+  $('#showSecs').value = settings.showSecs;
+  $('#showSecsVal').textContent = settings.showSecs + ' s';
+}
+function readSettingsForm() {
+  settings.line1 = $('#line1Input').value; settings.line2 = $('#line2Input').value;
+  settings.paper = $('#paperColor').value;
+  ['l1', 'l2'].forEach(k => {
+    const L = settings[k];
+    L.color = $('#' + k + 'Color').value; L.font = $('#' + k + 'Font').value;
+    L.style = $('#' + k + 'Style').value; L.size = +$('#' + k + 'Size').value;
+    $('#' + k + 'SizeVal').textContent = L.size;
+  });
+  settings.showSecs = +$('#showSecs').value;
+  $('#showSecsVal').textContent = settings.showSecs + ' s';
+  saveSettings();
+  drawFooterPreview();
+}
+function drawFooterPreview() {
+  const c = $('#footPreview'), h = footerHeight(1);
+  c.width = 1200; c.height = h;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = settings.paper; ctx.fillRect(0, 0, 1200, h);
+  drawFooter(ctx, 1200, 0, 1);
+}
+['line1Input', 'line2Input', 'paperColor', 'l1Color', 'l1Font', 'l1Style', 'l1Size',
+ 'l2Color', 'l2Font', 'l2Style', 'l2Size', 'showSecs'].forEach(id => {
+  $('#' + id).addEventListener('input', readSettingsForm);
+  $('#' + id).addEventListener('change', readSettingsForm);
+});
+
+async function openSettings() {
+  fillSettingsForm();
+  drawFooterPreview();
   await loadBackground();
   refreshGalCount();
   // thumbnails of booth photos to pick as background
@@ -1115,13 +1253,7 @@ $('#bgReset').addEventListener('click', async () => {
   await dbTx(SETTINGS, 'readwrite', st => st.delete('bg')).catch(() => {});
   await loadBackground(); toast('Default background restored');
 });
-function saveText() {
-  settings.line1 = $('#line1Input').value; settings.line2 = $('#line2Input').value;
-  localStorage.setItem('pb-line1', settings.line1); localStorage.setItem('pb-line2', settings.line2);
-}
-$('#line1Input').addEventListener('input', saveText);
-$('#line2Input').addEventListener('input', saveText);
-$('#settingsDone').addEventListener('click', () => { saveText(); view($('#settingsModal'), false); });
+$('#settingsDone').addEventListener('click', () => { readSettingsForm(); view($('#settingsModal'), false); });
 $('#exitBoothBtn').addEventListener('click', () => location.reload());
 
 let galFiles = [], galUrls = [];
