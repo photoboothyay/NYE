@@ -21,6 +21,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
   overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{-webkit-user-select:text;user-select:text}
 button:disabled{opacity:.4;cursor:default}
 .hidden{display:none!important}
 .screen{position:fixed;inset:0;display:none}
@@ -77,9 +78,6 @@ h1 span{color:var(--accent)}
 #localVideo{object-fit:cover}
 #remoteVideo{object-fit:contain}
 video.mirror{transform:scaleX(-1)}
-.f-bw{filter:grayscale(1) contrast(1.12)}
-.f-vintage{filter:sepia(.62) contrast(.9) brightness(1.06) saturate(.85)}
-.f-warm{filter:sepia(.22) saturate(1.3) hue-rotate(-8deg) brightness(1.04)}
 .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;
   padding:calc(12px + var(--sat)) calc(14px + var(--sar)) 12px calc(14px + var(--sal));
   background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:5}
@@ -110,14 +108,53 @@ video.mirror{transform:scaleX(-1)}
 .booth-controls{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
   gap:16px;flex-wrap:wrap;padding:24px calc(24px + var(--sar)) calc(22px + var(--sab)) calc(24px + var(--sal));
   background:linear-gradient(transparent,rgba(0,0,0,.75) 40%);transition:opacity .25s}
-body.shooting .booth-controls{opacity:0;pointer-events:none}
+/* idle screen: background image + Tap to Start + options */
+.idle{position:absolute;inset:0;z-index:4;background:#111 center/cover no-repeat;
+  background-image:radial-gradient(circle at 30% 20%,#3a1f2b 0%,transparent 55%),radial-gradient(circle at 80% 85%,#3b2a12 0%,transparent 50%),linear-gradient(160deg,#18151d,#0d0d0f)}
+body.shooting .idle{display:none}
+.tap-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  padding:34px 64px;border-radius:999px;background:rgba(255,91,69,.92);color:#fff;
+  font-size:clamp(34px,6vw,64px);font-weight:900;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.18);animation:breathe 2.4s ease-in-out infinite}
+.tap-start:active{transform:translate(-50%,-50%) scale(.96)}
+@keyframes breathe{0%,100%{box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 10px rgba(255,255,255,.18)}50%{box-shadow:0 12px 50px rgba(0,0,0,.45),0 0 0 22px rgba(255,255,255,.06)}}
+.idle .waiting-note{position:absolute;left:50%;top:calc(50% + 90px);transform:translateX(-50%);color:#fff;font-weight:700;
+  background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;font-size:15px}
+.gear{margin-left:auto}
+/* settings */
+.modal{position:fixed;inset:0;z-index:75;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:22px;width:100%;max-width:560px;max-height:calc(100dvh - 40px);
+  overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px;display:flex;flex-direction:column;gap:14px}
+.sheet h3{font-size:24px;font-weight:800}
+.sheet h4{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.sheet .btn{min-height:48px;font-size:16px}
+.field{width:100%;padding:14px 16px;font-size:17px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--text);outline:none}
+.field:focus{border-color:var(--accent)}
+.pin{font-size:34px;letter-spacing:.4em;text-align:center;font-weight:800}
+.bg-preview{width:100%;aspect-ratio:16/9;max-height:220px;border-radius:12px;background:#111 center/cover no-repeat;border:1px solid var(--line)}
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.pick-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;border:2px solid transparent}
+.pick-grid img:active{border-color:var(--accent)}
+.err{color:#ff8b7a;font-size:15px;min-height:20px;text-align:center}
 .ctl-group{flex:1 1 0;display:flex}
 .ctl-group.right{justify-content:flex-end}
 .seg{display:flex;background:rgba(0,0,0,.55);border-radius:14px;padding:4px;border:1px solid rgba(255,255,255,.12)}
-.seg button,.chip{padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;color:#ddd;white-space:nowrap}
+.seg button{padding:11px 16px;border-radius:10px;font-size:15px;font-weight:700;color:#ddd;white-space:nowrap}
 .seg button.on{background:#fff;color:#111}
-.filters{display:flex;gap:6px;background:rgba(0,0,0,.55);border-radius:14px;padding:4px;border:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
-.chip.on{background:var(--accent);color:#fff}
+.gal-btn{padding:9px 14px;border-radius:999px;background:rgba(0,0,0,.5);font-size:14px;font-weight:700;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.auto-status{font-size:18px;font-weight:700;color:var(--accent2)}
+.auto-bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.auto-bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left}
+.gallery{position:fixed;inset:0;z-index:78;background:var(--bg);display:flex;flex-direction:column;
+  padding:calc(16px + var(--sat)) calc(18px + var(--sar)) calc(16px + var(--sab)) calc(18px + var(--sal))}
+.gal-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gal-head h3{font-size:24px;font-weight:800;margin-right:auto}
+.gal-head .btn{min-height:46px;padding:10px 16px;font-size:15px}
+.gal-grid{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-content:start}
+.gal-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:var(--panel)}
+.gal-empty{color:var(--muted);text-align:center;margin-top:60px}
 @media (max-width:700px){
   .booth-controls{justify-content:center}
   .ctl-group{flex:1 1 100%;justify-content:center!important}
@@ -145,20 +182,12 @@ body.shooting .booth-controls{opacity:0;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Result ---------- */
-.result{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:36px;
-  padding:calc(24px + var(--sat)) calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal))}
-.result img{max-width:58%;max-height:calc(100vh - 48px - var(--sat) - var(--sab));max-height:calc(100dvh - 48px - var(--sat) - var(--sab));
-  object-fit:contain;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.6);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
-.result-actions{display:flex;flex-direction:column;gap:12px;width:300px;max-width:100%}
-.result-actions h3{font-size:26px;font-weight:800;margin-bottom:2px}
-.result-actions p{color:var(--muted);font-size:14px;line-height:1.4;margin-bottom:6px}
-.result-actions .btn{width:100%}
-@media (max-aspect-ratio:1/1){
-  .result{flex-direction:column;gap:18px}
-  .result img{max-width:100%;max-height:58vh;max-height:58dvh}
-  .result-actions{width:100%;max-width:420px}
-  .result-actions h3,.result-actions p{text-align:center}
-}
+.result{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center;
+  padding:calc(6px + var(--sat)) calc(6px + var(--sar)) calc(6px + var(--sab)) calc(6px + var(--sal))}
+.result img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;-webkit-touch-callout:default}
+.auto-chip{position:absolute;right:calc(16px + var(--sar));bottom:calc(16px + var(--sab));min-width:200px;
+  background:rgba(0,0,0,.65);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 </style>
 </head>
 <body>
@@ -245,43 +274,87 @@ body.shooting .booth-controls{opacity:0;pointer-events:none}
 
   <div id="boothLive" class="live hidden">
     <video id="remoteVideo" playsinline webkit-playsinline autoplay muted></video>
-    <button id="tapPlay" class="tap-play hidden">Tap to Show Camera</button>
+    <div id="idle" class="idle">
+      <button id="tapStart" class="tap-start">Tap to Start</button>
+      <div id="idleNote" class="waiting-note hidden">Waiting for video…</div>
+      <div class="booth-controls">
+        <div class="ctl-group">
+          <div class="seg" id="modeSeg">
+            <button data-mode="single">Single</button>
+            <button data-mode="strip" class="on">4-Photo Strip</button>
+          </div>
+        </div>
+        <div class="ctl-group right">
+          <div class="seg" id="delaySeg">
+            <button data-delay="5" class="on">5 sec</button>
+            <button data-delay="10">10 sec</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="topbar">
-      <button class="icon-btn" data-exit aria-label="Exit">✕</button>
       <div id="boothPill" class="pill ok">Live</div>
-      <div class="spacer"></div>
       <div class="badge">ROOM <span id="codeBadge">----</span></div>
+      <button id="gearBtn" class="icon-btn gear" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
     </div>
     <div id="boothBanner" class="banner"></div>
-    <div class="booth-controls">
-      <div class="ctl-group">
-        <div class="seg" id="modeSeg">
-          <button data-mode="single" class="on">Single</button>
-          <button data-mode="strip">4-Photo Strip</button>
-        </div>
-      </div>
-      <button id="boothShutter" class="shutter" aria-label="Take photo"><span></span></button>
-      <div class="ctl-group right">
-        <div class="filters" id="filterRow">
-          <button class="chip on" data-filter="normal">Normal</button>
-          <button class="chip" data-filter="bw">B&amp;W</button>
-          <button class="chip" data-filter="vintage">Vintage</button>
-          <button class="chip" data-filter="warm">Warm</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <div id="boothResult" class="result hidden">
     <img id="boothResultImg" alt="Your photo">
-    <div class="result-actions">
-      <h3>Looking good!</h3>
-      <p>Tap Save / Share, then “Save Image” to add it to Photos. Or send it to the iPhone.</p>
-      <button id="boothShare" class="btn primary">Save / Share</button>
-      <button id="boothDownload" class="btn">Download</button>
-      <button id="boothSend" class="btn">Send to iPhone</button>
-      <button id="boothAgain" class="btn">New Photo</button>
+    <div class="auto-chip">
+      <div id="autoStatus" class="auto-status">Saving in 15s…</div>
+      <div class="auto-bar"><i id="autoBar"></i></div>
     </div>
+  </div>
+
+  <div id="pinModal" class="modal hidden">
+    <div class="sheet" style="max-width:380px">
+      <h3>Settings</h3>
+      <p style="color:var(--muted)">Enter the settings code.</p>
+      <input id="pinInput" class="field pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+      <div id="pinErr" class="err"></div>
+      <button id="pinOk" class="btn primary">Unlock</button>
+      <button id="pinCancel" class="btn">Cancel</button>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="sheet">
+      <h3>Booth Settings</h3>
+
+      <h4>Start screen background</h4>
+      <div id="bgPreview" class="bg-preview"></div>
+      <label class="btn primary" style="cursor:pointer">Choose from iPad Photos…
+        <input id="bgFile" type="file" accept="image/*" hidden>
+      </label>
+      <p style="color:var(--muted);font-size:14px">Or tap a photo saved by the booth:</p>
+      <div id="bgPickGrid" class="pick-grid"></div>
+      <button id="bgReset" class="btn">Use Default Background</button>
+
+      <h4>Text at the bottom of the photo strip</h4>
+      <input id="line1Input" class="field" type="text" maxlength="40" placeholder="Line 1 (e.g. Sarah &amp; Tom)">
+      <input id="line2Input" class="field" type="text" maxlength="50" placeholder="Line 2 (blank = today's date)">
+
+      <h4>Saved photos</h4>
+      <button id="galleryBtn" class="btn">Open Saved Photos (<span id="galCount">0</span>)</button>
+
+      <h4>Booth</h4>
+      <button id="exitBoothBtn" class="btn">Exit Booth</button>
+      <button id="settingsDone" class="btn primary">Done</button>
+    </div>
+  </div>
+
+  <div id="gallery" class="gallery hidden">
+    <div class="gal-head">
+      <h3>Saved on this iPad</h3>
+      <button id="galShare" class="btn primary">Save All to Photos</button>
+      <button id="galClear" class="btn">Delete All</button>
+      <button id="galClose" class="btn">Close</button>
+    </div>
+    <div id="galGrid" class="gal-grid"></div>
   </div>
 
   <div id="developing" class="developing hidden"><div class="spinner"></div>Developing…</div>
@@ -336,7 +409,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !role) return;
   keepAwake();
   if (role === 'cam') checkCameraAlive();
-  if (role === 'booth') { const v = $('#remoteVideo'); if (v.srcObject && v.paused) v.play().catch(() => view($('#tapPlay'), true)); }
+  if (role === 'booth') { const v = $('#remoteVideo'); if (v.srcObject && v.paused) v.play().catch(() => {}); }
 });
 
 // Countdown + flash (used on both devices)
@@ -351,10 +424,6 @@ function flash() {
   const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
 }
 
-function setPreviewFilter(video, f) {
-  video.classList.remove('f-bw', 'f-vintage', 'f-warm');
-  if (f && f !== 'normal') video.classList.add('f-' + f);
-}
 
 // Waits on a PeerJS connection's RTCPeerConnection (created asynchronously in some versions)
 function whenPC(conn, fn, tries = 0) {
@@ -413,7 +482,7 @@ function shareBlob(blob, name) {
 }
 
 /* =====================================================================
-   Rendering the final image (filters baked into pixels)
+   Rendering the final image
    ===================================================================== */
 function srcSize(s) {
   if (s.naturalWidth) return [s.naturalWidth, s.naturalHeight];
@@ -430,49 +499,26 @@ function drawCover(ctx, src, dx, dy, dw, dh, mirror) {
   else ctx.drawImage(src, cx, cy, cw, ch, dx, dy, dw, dh);
   ctx.restore();
 }
-function applyFilter(ctx, x, y, w, h, f) {
-  if (!f || f === 'normal') return;
-  const img = ctx.getImageData(x, y, w, h), d = img.data;   // Uint8ClampedArray clamps for us
-  for (let i = 0; i < d.length; i += 4) {
-    let r = d[i], g = d[i + 1], b = d[i + 2];
-    if (f === 'bw') {
-      let l = 0.299 * r + 0.587 * g + 0.114 * b;
-      l = (l - 128) * 1.15 + 128; r = g = b = l;
-    } else if (f === 'vintage') {
-      const sr = 0.393 * r + 0.769 * g + 0.189 * b,
-            sg = 0.349 * r + 0.686 * g + 0.168 * b,
-            sb = 0.272 * r + 0.534 * g + 0.131 * b;
-      r = r * 0.35 + sr * 0.65; g = g * 0.35 + sg * 0.65; b = b * 0.35 + sb * 0.65;
-      r = r * 0.88 + 22; g = g * 0.88 + 18; b = b * 0.84 + 20;          // faded blacks
-    } else if (f === 'warm') {
-      r = r * 1.08 + 12; g = g * 1.02 + 5; b = b * 0.88;
-      const l = 0.299 * r + 0.587 * g + 0.114 * b;
-      r = l + (r - l) * 1.12; g = l + (g - l) * 1.12; b = l + (b - l) * 1.12;
-    }
-    d[i] = r; d[i + 1] = g; d[i + 2] = b;
-  }
-  ctx.putImageData(img, x, y);
-  if (f === 'vintage') {           // soft vignette
-    const cx = x + w / 2, cy = y + h / 2;
-    const gr = ctx.createRadialGradient(cx, cy, Math.min(w, h) * 0.35, cx, cy, Math.hypot(w, h) / 2);
-    gr.addColorStop(0, 'rgba(40,22,5,0)'); gr.addColorStop(1, 'rgba(40,22,5,0.45)');
-    ctx.save(); ctx.fillStyle = gr; ctx.fillRect(x, y, w, h); ctx.restore();
-  }
+function fitFont(ctx, text, weight, size, maxW, font) {
+  let px = size;
+  do { ctx.font = `${weight} ${px}px ${font}`; px -= 2; } while (px > 10 && ctx.measureText(text).width > maxW);
 }
 function drawFooter(ctx, W, top, foot) {
   const font = '-apple-system, "Helvetica Neue", Arial, sans-serif';
+  const line1 = (settings.line1 || '').trim() || 'PHOTOBOOTH';
+  const line2 = (settings.line2 || '').trim() ||
+    new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }).toUpperCase();
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#1d1b18';
-  ctx.font = `800 ${Math.round(foot * 0.24)}px ${font}`;
-  ctx.fillText('P H O T O B O O T H', W / 2, top + foot * 0.42);
-  ctx.fillStyle = '#8a857c';
-  ctx.font = `600 ${Math.round(foot * 0.13)}px ${font}`;
-  const date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
-  ctx.fillText(date.toUpperCase(), W / 2, top + foot * 0.72);
+  fitFont(ctx, line1, 800, Math.round(foot * 0.24), W * 0.9, font);
+  ctx.fillText(line1, W / 2, top + foot * 0.40);
+  ctx.fillStyle = '#6f6a61';
+  fitFont(ctx, line2, 600, Math.round(foot * 0.14), W * 0.9, font);
+  ctx.fillText(line2, W / 2, top + foot * 0.70);
   ctx.restore();
 }
-function compose(shots, mode, filter) {
+function compose(shots, mode) {
   const c = document.createElement('canvas'), ctx = c.getContext('2d');
   const PAPER = '#fbf8f2';
   if (mode === 'single') {
@@ -483,7 +529,6 @@ function compose(shots, mode, filter) {
     c.width = w + 2 * b; c.height = h + b + foot;
     ctx.fillStyle = PAPER; ctx.fillRect(0, 0, c.width, c.height);
     drawCover(ctx, s.src, b, b, w, h, s.mirror);
-    applyFilter(ctx, b, b, w, h, filter);
     drawFooter(ctx, c.width, b + h, foot);
   } else {
     const [w0, h0] = srcSize(shots[0].src), portrait = h0 > w0;
@@ -493,7 +538,6 @@ function compose(shots, mode, filter) {
     shots.forEach((s, i) => {
       const y = pad + i * (fh + gap);
       drawCover(ctx, s.src, pad, y, fw, fh, s.mirror);
-      applyFilter(ctx, pad, y, fw, fh, filter);
     });
     drawFooter(ctx, W, pad + 4 * fh + 3 * gap, foot);
   }
@@ -503,7 +547,7 @@ function compose(shots, mode, filter) {
 /* =====================================================================
    CAMERA MODE (iPhone)
    ===================================================================== */
-const cam = { stream: null, peer: null, conn: null, call: null, facing: 'user', code: '', retry: null, active: false, flipping: false, resultBlob: null };
+const cam = { stream: null, peer: null, conn: null, call: null, facing: 'environment', code: '', retry: null, active: false, flipping: false, resultBlob: null };
 
 $('#goCam').addEventListener('click', () => {
   showScreen('cam');
@@ -658,10 +702,9 @@ function tuneBitrate(pc) {
 function onCamData(m) {
   if (!m || !m.t) return;
   switch (m.t) {
-    case 'count':  showCount(m.n); break;
+    case 'count':  if (m.n) view($('#camResult'), false); showCount(m.n); break;
     case 'flash':  flash(); break;
     case 'snap':   captureAndSend(m.id); break;
-    case 'filter': setPreviewFilter($('#localVideo'), m.f); break;
     case 'status': $('#camBanner').textContent = m.text || ''; break;
     case 'img': {
       if (m.i === 0 && String(m.id).startsWith('final')) toast('Receiving photo from the booth…');
@@ -695,7 +738,8 @@ $('#camClose').addEventListener('click', () => view($('#camResult'), false));
 /* =====================================================================
    BOOTH DISPLAY MODE (iPad)
    ===================================================================== */
-const booth = { peer: null, conn: null, call: null, code: '', facing: 'user', mode: 'single', filter: 'normal',
+const settings = { line1: localStorage.getItem('pb-line1') || '', line2: localStorage.getItem('pb-line2') || '' };
+const booth = { peer: null, conn: null, call: null, code: '', facing: 'environment', mode: 'strip', delay: +(localStorage.getItem('pb-delay') || 5),
                 busy: false, abort: false, live: false, pending: {}, attempts: 0, result: null, resultUrl: null };
 
 $('#goBooth').addEventListener('click', () => showScreen('booth'));
@@ -763,7 +807,6 @@ function onBoothConn(conn) {
   if (booth.conn && booth.conn !== conn) { const old = booth.conn; booth.conn = null; try { old.close(); } catch (e) {} }
   booth.conn = conn;
   conn.on('open', () => {
-    conn.send({ t: 'filter', f: booth.filter });
     if (!booth.live) boothMsg('Camera connected — waiting for video…');
   });
   conn.on('data', m => onBoothData(m));
@@ -787,16 +830,11 @@ function attachRemote(stream) {
   const v = $('#remoteVideo');
   if (v.srcObject !== stream) v.srcObject = stream;
   v.muted = true;
-  setPreviewFilter(v, booth.filter);
   v.classList.toggle('mirror', booth.facing === 'user');
   booth.live = true;
   view($('#boothSetup'), false); view($('#boothWait'), false); view($('#boothLive'), true);
-  const p = v.play();
-  if (p && p.then) p.then(() => view($('#tapPlay'), false)).catch(() => view($('#tapPlay'), true));
+  v.play().catch(() => {});      // muted video normally autoplays; "Tap to Start" retries inside a gesture
 }
-$('#tapPlay').addEventListener('click', () => {
-  $('#remoteVideo').play().then(() => view($('#tapPlay'), false)).catch(() => toast('Still blocked — tap again'));
-});
 
 function dropCamera() {
   const c = booth.conn, k = booth.call;
@@ -809,7 +847,6 @@ function cameraGone() {
   booth.live = false; booth.abort = true;
   $('#remoteVideo').srcObject = null;
   showCount(0); $('#boothBanner').textContent = '';
-  view($('#tapPlay'), false);
   if ($('#boothResult').classList.contains('hidden')) showBoothWait();
   boothMsg('Camera disconnected — waiting for it to reconnect…');
 }
@@ -822,7 +859,6 @@ function onBoothData(m) {
     booth.facing = m.f;
     $('#remoteVideo').classList.toggle('mirror', m.f === 'user');
   } else if (m.t === 'trigger') {
-    if (!$('#boothResult').classList.contains('hidden')) closeResult();
     startSession();
   } else if (m.t === 'img') {
     const url = takeChunk(m);
@@ -834,20 +870,23 @@ function onBoothData(m) {
   }
 }
 
-// Controls: mode, filters, shutter
+// Controls: mode, shutter
 $('#modeSeg').addEventListener('click', e => {
   const b = e.target.closest('button[data-mode]'); if (!b || booth.busy) return;
   booth.mode = b.dataset.mode;
   $('#modeSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 });
-$('#filterRow').addEventListener('click', e => {
-  const b = e.target.closest('button[data-filter]'); if (!b || booth.busy) return;
-  booth.filter = b.dataset.filter;
-  $('#filterRow').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  setPreviewFilter($('#remoteVideo'), booth.filter);
-  boothSend({ t: 'filter', f: booth.filter });
+$('#delaySeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-delay]'); if (!b || booth.busy) return;
+  booth.delay = +b.dataset.delay; localStorage.setItem('pb-delay', booth.delay);
+  $('#delaySeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
 });
-$('#boothShutter').addEventListener('click', () => startSession());
+$('#delaySeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.delay === booth.delay));
+$('#tapStart').addEventListener('click', () => {
+  const v = $('#remoteVideo');
+  const go = () => startSession();
+  if (v.paused) v.play().then(go).catch(go); else go();
+});
 
 function waitHiRes(id, ms) {
   return new Promise(res => {
@@ -866,16 +905,16 @@ function grabFrame() {
 function setBanner(text) { $('#boothBanner').textContent = text; boothSend({ t: 'status', text }); }
 
 async function startSession() {
-  if (booth.busy || !booth.live) return;
-  if (!$('#remoteVideo').videoWidth) { toast('Waiting for video…'); return; }
+  if (booth.busy || booth.showing || !booth.live) return;
+  if (!$('#remoteVideo').videoWidth) { view($('#idleNote'), true); setTimeout(() => view($('#idleNote'), false), 2500); return; }
   booth.busy = true; booth.abort = false;
   document.body.classList.add('shooting');
-  const mode = booth.mode, filter = booth.filter, total = mode === 'strip' ? 4 : 1;
+  const mode = booth.mode, total = mode === 'strip' ? 4 : 1;
   const shots = [];
   try {
     for (let i = 0; i < total; i++) {
       setBanner(total > 1 ? `Photo ${i + 1} of ${total}` : 'Get ready!');
-      for (let n = 3; n >= 1; n--) {
+      for (let n = booth.delay; n >= 1; n--) {
         if (booth.abort) throw new Error('abort');
         boothSend({ t: 'count', n }); showCount(n);
         await sleep(1000);
@@ -890,7 +929,7 @@ async function startSession() {
       const f = booth.facing;
       boothSend({ t: 'flash' }); flash();
       shots.push({ hi, low, f });
-      if (i < total - 1) await sleep(1400);
+      if (i < total - 1) await sleep(700);   // let the flash fade before the next countdown
     }
     setBanner('');
     view($('#developing'), true);
@@ -899,7 +938,7 @@ async function startSession() {
       return h ? { src: h.img, mirror: h.f === 'user' } : { src: s.low, mirror: s.f === 'user' };
     }));
     if (frames.some(fr => !fr.src)) throw new Error('missing frame');
-    const canvas = compose(frames, mode, filter);
+    const canvas = compose(frames, mode);
     const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.92));
     if (!blob) throw new Error('encode failed');
     showBoothResult(blob, canvas);
@@ -913,34 +952,206 @@ async function startSession() {
   }
 }
 
+/* ---------- Auto finish: show 15 s → send to iPhone → save on iPad → reset ---------- */
+const SHOW_SECONDS = 15;
+let autoTimer = null;
+
 function showBoothResult(blob, canvas) {
   if (booth.resultUrl) URL.revokeObjectURL(booth.resultUrl);
   booth.resultUrl = URL.createObjectURL(blob);
   booth.result = { blob, canvas, name: fileName() };
+  booth.showing = true;
   $('#boothResultImg').src = booth.resultUrl;
-  $('#boothSend').disabled = !booth.conn;
-  $('#boothSend').textContent = 'Send to iPhone';
   view($('#boothResult'), true);
+
+  // progress bar + seconds left
+  const bar = $('#autoBar'), status = $('#autoStatus');
+  bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)'; void bar.offsetWidth;
+  bar.style.transition = `transform ${SHOW_SECONDS}s linear`; bar.style.transform = 'scaleX(0)';
+  let left = SHOW_SECONDS;
+  status.textContent = `Saving in ${left}s…`;
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => {
+    left--;
+    if (left > 0) { status.textContent = `Saving in ${left}s…`; return; }
+    clearInterval(autoTimer); autoTimer = null;
+    finishResult();
+  }, 1000);
 }
-function closeResult() {
+
+async function finishResult() {
+  const r = booth.result, status = $('#autoStatus');
+  status.textContent = 'Saving…';
+  let saved = false, sent = false;
+  try { await galleryAdd(r.blob, r.name); saved = true; } catch (e) { console.warn('save failed', e); }
+  if (booth.conn && booth.conn.open) {
+    status.textContent = 'Sending to iPhone…';
+    try { await sendImage(booth.conn, 'final' + Date.now().toString(36), r.canvas.toDataURL('image/jpeg', 0.9)); sent = true; }
+    catch (e) { console.warn('send failed', e); }
+  }
+  toast([saved ? 'Saved on iPad ✓' : 'iPad save failed', sent ? 'Sent to iPhone ✓' : 'iPhone not connected'].join(' · '));
+  resetForNext();
+}
+
+function resetForNext() {
+  booth.showing = false;
   view($('#boothResult'), false);
+  booth.mode = 'strip';
+  $('#modeSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.mode === 'strip'));
   if (!booth.live) showBoothWait();
 }
-$('#boothShare').addEventListener('click', () => { if (booth.result) shareBlob(booth.result.blob, booth.result.name); });
-$('#boothDownload').addEventListener('click', () => { if (booth.result) downloadBlob(booth.result.blob, booth.result.name); });
-$('#boothAgain').addEventListener('click', closeResult);
-$('#boothSend').addEventListener('click', async () => {
-  const btn = $('#boothSend');
-  if (!booth.result || !booth.conn) { toast('iPhone is not connected'); return; }
-  btn.disabled = true; btn.textContent = 'Sending…';
+function closeResult() { /* results now close themselves */ }
+
+/* ---------- On-iPad gallery (IndexedDB – saved silently, no prompts) ---------- */
+const DB_NAME = 'photobooth', STORE = 'photos', SETTINGS = 'settings';
+function openDB() {
+  return new Promise((res, rej) => {
+    const rq = indexedDB.open(DB_NAME, 2);
+    rq.onupgradeneeded = () => {
+      const db = rq.result;
+      if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+      if (!db.objectStoreNames.contains(SETTINGS)) db.createObjectStore(SETTINGS);
+    };
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => rej(rq.error);
+  });
+}
+async function dbTx(store, mode, fn) {
+  const db = await openDB();
+  return new Promise((res, rej) => {
+    const tx = db.transaction(store, mode), st = tx.objectStore(store);
+    const out = fn(st);
+    tx.oncomplete = () => res(out && out.result !== undefined ? out.result : out);
+    tx.onerror = () => rej(tx.error);
+  });
+}
+async function galleryAdd(blob, name) {
+  const buf = await blob.arrayBuffer();     // ArrayBuffer is the most reliable thing to store in Safari
+  await dbTx(STORE, 'readwrite', st => st.add({ name, buf, ts: Date.now() }));
+  refreshGalCount();
+}
+const galleryAll = () => dbTx(STORE, 'readonly', st => st.getAll());
+async function refreshGalCount() {
+  try { const n = await dbTx(STORE, 'readonly', st => st.count()); $('#galCount').textContent = n; } catch (e) {}
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+refreshGalCount();
+
+/* ---------- Settings (code-protected) ---------- */
+const SETTINGS_CODE = '8607';
+let bgUrl = null;
+
+async function loadBackground() {
+  let rec = null;
+  try { rec = await dbTx(SETTINGS, 'readonly', st => st.get('bg')); } catch (e) {}
+  if (bgUrl) { URL.revokeObjectURL(bgUrl); bgUrl = null; }
+  if (rec && rec.buf) bgUrl = URL.createObjectURL(new Blob([rec.buf], { type: rec.type || 'image/jpeg' }));
+  const css = bgUrl ? `url("${bgUrl}")` : '';
+  $('#idle').style.backgroundImage = css;          // '' falls back to the default gradient
+  $('#bgPreview').style.backgroundImage = css || getComputedStyle($('#idle')).backgroundImage;
+}
+async function setBackground(blob) {
+  // shrink to iPad screen size so storage stays small and drawing stays fast
+  const url = URL.createObjectURL(blob);
   try {
-    const url = booth.result.canvas.toDataURL('image/jpeg', 0.9);
-    await sendImage(booth.conn, 'final' + Date.now().toString(36), url);
-    btn.textContent = 'Sent ✓'; toast('Sent — save it from the iPhone');
-  } catch (e) {
-    btn.textContent = 'Send to iPhone'; toast('Send failed — is the iPhone still connected?');
+    const im = await loadImage(url);
+    const k = Math.min(1, 2732 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+    const buf = await out.arrayBuffer();
+    await dbTx(SETTINGS, 'readwrite', st => st.put({ buf, type: 'image/jpeg' }, 'bg'));
+    await loadBackground();
+    toast('Background updated');
+  } catch (e) { console.warn(e); toast('Could not use that image'); }
+  finally { URL.revokeObjectURL(url); }
+}
+loadBackground();
+
+$('#gearBtn').addEventListener('click', () => {
+  if (booth.busy || booth.showing) return;
+  $('#pinInput').value = ''; $('#pinErr').textContent = '';
+  view($('#pinModal'), true);
+  setTimeout(() => $('#pinInput').focus(), 50);
+});
+function tryPin() {
+  if ($('#pinInput').value === SETTINGS_CODE) {
+    $('#pinInput').blur(); view($('#pinModal'), false); openSettings();
+  } else { $('#pinErr').textContent = 'Wrong code'; $('#pinInput').value = ''; }
+}
+$('#pinOk').addEventListener('click', tryPin);
+$('#pinInput').addEventListener('keydown', e => { if (e.key === 'Enter') tryPin(); });
+$('#pinInput').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+  if (e.target.value.length === 4) tryPin();
+});
+$('#pinCancel').addEventListener('click', () => { $('#pinInput').blur(); view($('#pinModal'), false); });
+
+let pickUrls = [];
+async function openSettings() {
+  $('#line1Input').value = settings.line1; $('#line2Input').value = settings.line2;
+  await loadBackground();
+  refreshGalCount();
+  // thumbnails of booth photos to pick as background
+  pickUrls.forEach(u => URL.revokeObjectURL(u)); pickUrls = [];
+  const grid = $('#bgPickGrid'); grid.innerHTML = '';
+  const items = await galleryAll().catch(() => []);
+  if (!items.length) grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:14px">No booth photos yet.</p>';
+  items.slice().reverse().slice(0, 60).forEach(it => {
+    const blob = new Blob([it.buf], { type: 'image/jpeg' }), u = URL.createObjectURL(blob); pickUrls.push(u);
+    const im = document.createElement('img'); im.src = u; im.alt = it.name;
+    im.addEventListener('click', () => setBackground(blob));
+    grid.appendChild(im);
+  });
+  view($('#settingsModal'), true);
+}
+$('#bgFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) setBackground(f);
+  e.target.value = '';
+});
+$('#bgReset').addEventListener('click', async () => {
+  await dbTx(SETTINGS, 'readwrite', st => st.delete('bg')).catch(() => {});
+  await loadBackground(); toast('Default background restored');
+});
+function saveText() {
+  settings.line1 = $('#line1Input').value; settings.line2 = $('#line2Input').value;
+  localStorage.setItem('pb-line1', settings.line1); localStorage.setItem('pb-line2', settings.line2);
+}
+$('#line1Input').addEventListener('input', saveText);
+$('#line2Input').addEventListener('input', saveText);
+$('#settingsDone').addEventListener('click', () => { saveText(); view($('#settingsModal'), false); });
+$('#exitBoothBtn').addEventListener('click', () => location.reload());
+
+let galFiles = [], galUrls = [];
+async function openGallery() {
+  galUrls.forEach(u => URL.revokeObjectURL(u)); galUrls = [];
+  const items = await galleryAll().catch(() => []);
+  galFiles = items.map(it => new File([it.buf], it.name, { type: 'image/jpeg' }));
+  const grid = $('#galGrid'); grid.innerHTML = '';
+  if (!galFiles.length) grid.innerHTML = '<p class="gal-empty">No photos saved yet.</p>';
+  galFiles.slice().reverse().forEach(f => {
+    const u = URL.createObjectURL(f); galUrls.push(u);
+    const im = document.createElement('img'); im.src = u; im.alt = f.name; grid.appendChild(im);
+  });
+  view($('#gallery'), true);
+}
+$('#galleryBtn').addEventListener('click', openGallery);
+$('#galClose').addEventListener('click', () => view($('#gallery'), false));
+$('#galShare').addEventListener('click', () => {
+  if (!galFiles.length) { toast('Nothing saved yet'); return; }
+  if (navigator.canShare && navigator.canShare({ files: galFiles })) {
+    navigator.share({ files: galFiles }).catch(e => { if (e && e.name !== 'AbortError') toast('Share failed'); });
+  } else {
+    galFiles.forEach(f => downloadBlob(f, f.name));
   }
-  btn.disabled = false;
+});
+$('#galClear').addEventListener('click', async () => {
+  if (!galFiles.length) return;
+  if (!confirm(`Delete all ${galFiles.length} saved photos from this iPad? This can't be undone.`)) return;
+  await dbTx(STORE, 'readwrite', st => st.clear()).catch(() => {});
+  refreshGalCount(); openGallery();
 });
 
 })();
