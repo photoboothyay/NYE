@@ -91,9 +91,11 @@ h1 span{color:var(--accent)}
 .pill.ok::before{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .spacer{flex:1}
 .badge{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.5);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.banner{position:absolute;left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);z-index:6;
-  padding:10px 20px;border-radius:999px;background:var(--accent);font-weight:800;font-size:18px;white-space:nowrap;
-  box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.banner{position:absolute;left:calc(22px + var(--sal));top:calc(16px + var(--sat));z-index:6;
+  color:#fff;background:none;white-space:nowrap;transform:rotate(-3deg);transform-origin:left center;
+  font-family:"Marker Felt","Chalkboard SE","Comic Sans MS",cursive;font-weight:700;
+  font-size:clamp(26px,3.6vw,44px);letter-spacing:.01em;
+  text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.9)}
 .banner:empty{display:none}
 
 .cam-controls{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
@@ -186,25 +188,28 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
   text-shadow:0 0 60px rgba(0,0,0,.6),0 8px 30px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
 #countNum.pop{animation:pop .9s ease-out both}
 @keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.92);opacity:.0}}
-.next-banner{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.next-banner .nb{position:relative;padding:28px 54px;border-radius:28px;text-align:center;color:#fff;
-  font-size:clamp(30px,6vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.01em;max-width:90vw;
-  background:linear-gradient(135deg,#ff3d7f 0%,#ff8a3d 45%,#ffd23d 100%);
-  border:6px solid #fff;transform:rotate(-3deg);
-  text-shadow:0 3px 0 rgba(0,0,0,.25);
-  box-shadow:0 0 0 8px rgba(255,61,127,.35),0 18px 50px rgba(0,0,0,.5)}
-.next-banner .nb small{display:block;font-size:.42em;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.95;margin-bottom:6px}
+.next-banner{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.next-banner .nb{--tilt:-3deg;position:relative;padding:28px 54px;border-radius:28px;text-align:center;color:#fff;
+  font-size:clamp(30px,5.6vw,70px);font-weight:900;line-height:1.08;letter-spacing:-.01em;max-width:88vw;
+  border:6px solid #fff;transform:rotate(var(--tilt));box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.next-banner .nb small{display:block;font-size:.4em;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.95;margin-bottom:8px}
 .next-banner .nb i{position:absolute;width:18px;height:18px;border-radius:50%;animation:twinkle .6s ease-in-out infinite alternate}
-.next-banner .nb i:nth-child(1){top:-12px;left:12%;background:#3dd6ff}
-.next-banner .nb i:nth-child(2){top:-14px;right:18%;background:#7dff9f;animation-delay:.2s}
-.next-banner .nb i:nth-child(3){bottom:-12px;left:30%;background:#fff;animation-delay:.4s}
-.next-banner .nb i:nth-child(4){bottom:-14px;right:10%;background:#b36bff;animation-delay:.1s}
-.next-banner .nb i:nth-child(5){top:40%;left:-12px;background:#ffd23d;animation-delay:.3s}
-.next-banner .nb i:nth-child(6){top:30%;right:-12px;background:#3dd6ff;animation-delay:.5s}
 @keyframes twinkle{from{transform:scale(.6)}to{transform:scale(1.25)}}
-.next-banner.show .nb{animation:bannerIn .55s cubic-bezier(.2,1.6,.4,1) both, wiggle 1.2s ease-in-out .55s infinite}
-@keyframes bannerIn{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
-@keyframes wiggle{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(2deg) scale(1.04)}}
+@keyframes bnPop{0%{transform:scale(.2) rotate(calc(var(--tilt) - 14deg));opacity:0}100%{transform:scale(1) rotate(var(--tilt));opacity:1}}
+@keyframes bnDrop{0%{transform:translateY(-120vh) rotate(var(--tilt))}70%{transform:translateY(20px) rotate(var(--tilt))}100%{transform:translateY(0) rotate(var(--tilt))}}
+@keyframes bnRise{0%{transform:translateY(120vh) rotate(var(--tilt))}100%{transform:translateY(0) rotate(var(--tilt))}}
+@keyframes bnSlideL{0%{transform:translateX(-130vw) rotate(var(--tilt))}100%{transform:translateX(0) rotate(var(--tilt))}}
+@keyframes bnSlideR{0%{transform:translateX(130vw) rotate(var(--tilt))}100%{transform:translateX(0) rotate(var(--tilt))}}
+@keyframes bnSpin{0%{transform:rotate(calc(var(--tilt) - 360deg)) scale(.2);opacity:0}100%{transform:rotate(var(--tilt)) scale(1);opacity:1}}
+@keyframes bnZoom{0%{transform:scale(3) rotate(var(--tilt));opacity:0}100%{transform:scale(1) rotate(var(--tilt));opacity:1}}
+@keyframes bnFlip{0%{transform:perspective(800px) rotateX(90deg) rotate(var(--tilt));opacity:0}100%{transform:perspective(800px) rotateX(0) rotate(var(--tilt));opacity:1}}
+@keyframes bnSquash{0%{transform:scale(1.6,.2) rotate(var(--tilt));opacity:0}60%{transform:scale(.9,1.15) rotate(var(--tilt));opacity:1}100%{transform:scale(1) rotate(var(--tilt))}}
+@keyframes bnWiggle{0%,100%{transform:rotate(var(--tilt))}50%{transform:rotate(calc(var(--tilt) * -1))}}
+@keyframes bnPulse{0%,100%{transform:rotate(var(--tilt)) scale(1)}50%{transform:rotate(var(--tilt)) scale(1.07)}}
+@keyframes bnFloat{0%,100%{transform:rotate(var(--tilt)) translateY(0)}50%{transform:rotate(var(--tilt)) translateY(-16px)}}
+@keyframes bnShake{0%,100%{transform:rotate(var(--tilt)) translateX(0)}25%{transform:rotate(var(--tilt)) translateX(-7px)}75%{transform:rotate(var(--tilt)) translateX(7px)}}
+@keyframes bnSwing{0%,100%{transform:rotate(calc(var(--tilt) - 4deg))}50%{transform:rotate(calc(var(--tilt) + 4deg))}}
+@keyframes bnJelly{0%,100%{transform:rotate(var(--tilt)) scale(1,1)}30%{transform:rotate(var(--tilt)) scale(1.08,.92)}60%{transform:rotate(var(--tilt)) scale(.95,1.05)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
 #flash.go{animation:flash .75s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
@@ -218,12 +223,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Result ---------- */
-.result{position:fixed;inset:0;z-index:40;background:#000;display:flex;align-items:center;justify-content:center;
-  padding:calc(6px + var(--sat)) calc(6px + var(--sar)) calc(6px + var(--sab)) calc(6px + var(--sal))}
-.result img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;-webkit-touch-callout:default}
-.auto-chip{position:absolute;right:calc(16px + var(--sar));bottom:calc(16px + var(--sab));min-width:200px;
-  background:rgba(0,0,0,.65);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:8px;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.result{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:calc(6px + var(--sat)) calc(6px + var(--sar)) calc(10px + var(--sab)) calc(6px + var(--sal))}
+.result img{max-width:100%;max-height:calc(100% - 80px);min-height:0;width:auto;height:auto;object-fit:contain;display:block;-webkit-touch-callout:default}
+.auto-chip{flex:none;width:280px;max-width:90vw;text-align:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;
+  display:flex;flex-direction:column;gap:8px}
 </style>
 </head>
 <body>
@@ -367,7 +372,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       <button id="bgReset" class="btn">Use Default Background</button>
 
       <h4>Camera</h4>
-      <label class="set-row">Zoom<div class="range-row"><input id="zoomRange" type="range" min="1" max="3" step="0.1"><span id="zoomVal"></span></div></label>
+      <label class="set-row">Zoom: no zoom up to 3× (used every time the camera starts)<div class="range-row"><input id="zoomRange" type="range" min="1" max="3" step="0.1"><span id="zoomVal" style="min-width:92px"></span></div></label>
       <label class="set-row">Orientation<select id="rotMode" class="field">
         <option value="auto">Automatic (fix upside-down iPhone)</option>
         <option value="off">Never rotate</option>
@@ -449,7 +454,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 <!-- Shared overlays -->
 <div id="countdown" class="countdown hidden"><span id="countNum"></span></div>
 <div id="flash"></div>
-<div id="nextBanner" class="next-banner hidden"><div class="nb"><i></i><i></i><i></i><i></i><i></i><i></i><small>📸 Nice one!</small>Get ready for the next shot!</div></div>
+<div id="nextBanner" class="next-banner hidden"><div id="nbBox" class="nb"></div></div>
 <div id="toast"></div>
 
 <script>
@@ -536,11 +541,110 @@ function showCount(n) {
   const s = $('#countNum'); s.textContent = n;
   s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
 }
-function showNextBanner(on) {
-  const b = $('#nextBanner');
-  if (on) { b.classList.remove('show'); view(b, true); void b.offsetWidth; b.classList.add('show'); }
-  else { b.classList.remove('show'); view(b, false); }
+/* ---------- Fun banners: random message + random look, never the same sequence ---------- */
+const BANNER_MSGS = [
+  'Strike a pose! 💃', 'Make your silliest face! 🤪', 'Squeeze in tight! 🤗', 'Everybody say CHEESE! 🧀',
+  'Pretend you just won the lottery! 💰', 'Show us your best dance move! 🕺', 'Act surprised! 😱',
+  'Look like movie stars! 🌟', 'Bunny ears time! 🐰', 'Superhero pose! 🦸', 'Everyone point at the camera! 👉',
+  'Try not to blink! 👀', 'Big group hug! 🫂', 'Pretend it’s super windy! 🌪️', 'Jump shot! (Or at least try) 🦘',
+  'Channel your inner rock star! 🤘', 'Pout like a supermodel! 💋', 'Show off those muscles! 💪',
+  'You’re on a roller coaster! 🎢', 'Look shocked at your neighbor! 😲', 'Peace signs up! ✌️',
+  'Best fake laugh, go! 😂', 'Something smells funny… 🤢', 'Zombie mode activated! 🧟', 'Tilt those heads! 🙃',
+  'Hands in the air! 🙌', 'Look mysterious… 🕵️', 'Blow a kiss! 😘', 'Do the robot! 🤖', 'You’re underwater! 🐠',
+  'Make an animal face! 🐵', 'Air guitar solo! 🎸', 'Two thumbs up! 👍', 'Act like royalty! 👑',
+  'Smile with your eyes! 😏', 'Look like you just woke up! 😴', 'Point at the best-looking one! 😎',
+  'Brrr! Pretend you’re freezing! 🥶', 'It’s SO hot in here! 🥵', 'Cheesy prom pose! 🌹', 'Pirate faces! Arrr! 🏴‍☠️',
+  'Make a heart with your hands! 🫶', 'Freeze like statues! 🗿', 'Back-to-back spy pose! 🕶️',
+  'You’re on a game show! 🎤', 'Give it some sass! 💅', 'Everyone look up! ☁️', 'Ride an invisible horse! 🐴',
+  'Everyone wink! 😉', 'Boy band / girl group pose! 🎶', 'The floor is lava! 🌋', 'Make it awkward! 😬',
+  'Happy dance time! 🥳', 'Fancy family portrait! 🖼️', 'Copy the person on your left! 👯', 'Front row at a concert! 🎉',
+  'Selfie face! 🤳', 'Be a flamingo — one leg! 🦩', 'Dramatic soap opera stare! 🎭', 'Biggest smile ever! 😁',
+  'Go wild! 🦁', 'Pretend you’re a cat! 🐱', 'Stare like it owes you money! 🤨', 'Fake sneeze! 🤧',
+  'Look like a boss! 💼', 'Pretend you’re flying! 🦅', 'Victory pose! 🏆', 'Show us your best side! ✨'
+];
+const BANNER_SUBS = ['Nice one!', 'Looking good!', 'Love it!', 'Nailed it!', 'Fabulous!', 'So good!', 'Ooh la la!',
+  'Gorgeous!', 'Wow!', 'Iconic!', 'Yesss!', 'Legendary!', 'Superstars!', 'Picture perfect!'];
+const BANNER_THEMES = [
+  { bg: 'linear-gradient(135deg,#ff3d7f,#ff8a3d 50%,#ffd23d)', fg: '#fff', bd: '#fff' },
+  { bg: 'linear-gradient(135deg,#00c6ff,#0072ff)', fg: '#fff', bd: '#fff' },
+  { bg: 'linear-gradient(135deg,#7f00ff,#e100ff)', fg: '#fff', bd: '#ffe600' },
+  { bg: 'linear-gradient(135deg,#11998e,#38ef7d)', fg: '#fff', bd: '#fff' },
+  { bg: '#ffe600', fg: '#111', bd: '#111', dark: true },
+  { bg: 'linear-gradient(135deg,#f953c6,#b91d73)', fg: '#fff', bd: '#ffd1f0' },
+  { bg: 'repeating-linear-gradient(45deg,#ff4d4d 0 26px,#ff7a7a 26px 52px)', fg: '#fff', bd: '#fff' },
+  { bg: 'repeating-linear-gradient(-45deg,#161616 0 22px,#262626 22px 44px)', fg: '#39ff14', bd: '#39ff14' },
+  { bg: 'linear-gradient(135deg,#fceabb,#f8b500)', fg: '#5a2d00', bd: '#fff', dark: true },
+  { bg: 'radial-gradient(circle at 30% 30%,#ff9a9e,#fad0c4 60%,#fbc2eb)', fg: '#7a1f5c', bd: '#fff', dark: true },
+  { bg: 'linear-gradient(135deg,#43e97b,#38f9d7)', fg: '#064d2c', bd: '#fff', dark: true },
+  { bg: 'linear-gradient(135deg,#fa709a,#fee140)', fg: '#fff', bd: '#fff' },
+  { bg: 'linear-gradient(135deg,#30cfd0,#330867)', fg: '#fff', bd: '#30cfd0' },
+  { bg: 'radial-gradient(#fff 4px,transparent 5px) 0 0/26px 26px,#ff6f00', fg: '#fff', bd: '#fff' },
+  { bg: 'linear-gradient(90deg,#ff3b3b,#ff9900,#ffd600,#2ecc40,#3399ff,#9b4dff)', fg: '#fff', bd: '#fff' },
+  { bg: '#111', fg: '#ffd23d', bd: '#ffd23d' },
+  { bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', fg: '#1a3a6b', bd: '#fff', dark: true },
+  { bg: 'linear-gradient(135deg,#ff512f,#dd2476)', fg: '#fff', bd: '#ffe0a3' },
+  { bg: 'radial-gradient(rgba(255,255,255,.35) 3px,transparent 4px) 0 0/18px 18px,linear-gradient(135deg,#6a11cb,#2575fc)', fg: '#fff', bd: '#fff' },
+  { bg: 'linear-gradient(135deg,#f7971e,#ffd200)', fg: '#3b1d00', bd: '#3b1d00', dark: true }
+];
+const BANNER_FONTS = [
+  '"Arial Rounded MT Bold","Helvetica Neue",sans-serif', '"Marker Felt","Comic Sans MS",cursive',
+  '"Chalkboard SE","Comic Sans MS",cursive', 'Futura,"Trebuchet MS",sans-serif', '"Avenir Next","Helvetica Neue",sans-serif',
+  '"American Typewriter","Courier New",monospace', 'Noteworthy,"Comic Sans MS",cursive',
+  '-apple-system,"Helvetica Neue",sans-serif', 'Copperplate,Georgia,serif', 'Georgia,serif'
+];
+const BANNER_SHAPES = ['28px', '999px', '10px', '48px 10px 48px 10px', '4px', '64px', '10px 48px 10px 48px'];
+const BANNER_IN = ['bnPop', 'bnDrop', 'bnRise', 'bnSlideL', 'bnSlideR', 'bnSpin', 'bnZoom', 'bnFlip', 'bnSquash'];
+const BANNER_IDLE = ['bnWiggle', 'bnPulse', 'bnFloat', 'bnShake', 'bnSwing', 'bnJelly'];
+const DOT_COLORS = ['#3dd6ff', '#7dff9f', '#fff', '#b36bff', '#ffd23d', '#ff5ca8', '#ff8a3d'];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// A shuffled "deck" saved on the iPad: every message is used once before any repeat,
+// in a new random order each time round, so later groups see different banners.
+function nextBannerMessage() {
+  let deck = [];
+  try { deck = JSON.parse(localStorage.getItem('pb-bdeck') || '[]'); } catch (e) {}
+  deck = deck.filter(i => i < BANNER_MSGS.length);
+  if (!deck.length) {
+    deck = BANNER_MSGS.map((_, i) => i);
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  }
+  const idx = deck.shift();
+  try { localStorage.setItem('pb-bdeck', JSON.stringify(deck)); } catch (e) {}
+  return BANNER_MSGS[idx];
 }
+let lastTheme = -1;
+function showFunBanner(text, sub) {
+  const wrap = $('#nextBanner'), nb = $('#nbBox');
+  let ti; do { ti = Math.floor(Math.random() * BANNER_THEMES.length); } while (ti === lastTheme);
+  lastTheme = ti;
+  const th = BANNER_THEMES[ti];
+  nb.innerHTML = '';
+  for (let k = 0; k < 6; k++) {                       // twinkling dots around the edge
+    const d = document.createElement('i'), side = k % 4;
+    d.style.background = pick(DOT_COLORS);
+    d.style.animationDelay = (Math.random() * .6).toFixed(2) + 's';
+    if (side === 0) { d.style.top = '-12px'; d.style.left = (10 + Math.random() * 75) + '%'; }
+    if (side === 1) { d.style.bottom = '-12px'; d.style.left = (10 + Math.random() * 75) + '%'; }
+    if (side === 2) { d.style.left = '-12px'; d.style.top = (20 + Math.random() * 55) + '%'; }
+    if (side === 3) { d.style.right = '-12px'; d.style.top = (20 + Math.random() * 55) + '%'; }
+    nb.appendChild(d);
+  }
+  if (sub) { const sm = document.createElement('small'); sm.textContent = sub; nb.appendChild(sm); }
+  nb.appendChild(document.createTextNode(text));
+  Object.assign(nb.style, {
+    background: th.bg, color: th.fg, borderColor: th.bd,
+    borderStyle: Math.random() < .25 ? 'dashed' : 'solid',
+    borderRadius: pick(BANNER_SHAPES), fontFamily: pick(BANNER_FONTS),
+    textShadow: th.dark ? '0 2px 0 rgba(255,255,255,.45)' : '0 3px 0 rgba(0,0,0,.28)',
+    boxShadow: `0 0 0 ${6 + Math.floor(Math.random() * 8)}px ${th.bd}55, 0 18px 50px rgba(0,0,0,.5)`
+  });
+  nb.style.setProperty('--tilt', (Math.random() * 12 - 6).toFixed(1) + 'deg');
+  nb.style.animation = 'none'; void nb.offsetWidth;
+  nb.style.animation = `${pick(BANNER_IN)} .6s cubic-bezier(.2,1.4,.4,1) both, ` +
+                       `${pick(BANNER_IDLE)} ${(0.9 + Math.random() * .8).toFixed(2)}s ease-in-out .6s infinite`;
+  view(wrap, true);
+}
+function hideFunBanner() { view($('#nextBanner'), false); }
 function flash() {
   const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
 }
@@ -1137,7 +1241,7 @@ function cameraGone() {
   dropCamera();
   booth.live = false; booth.abort = true;
   $('#remoteVideo').srcObject = null;
-  showCount(0); showNextBanner(false); $('#boothBanner').textContent = '';
+  showCount(0); hideFunBanner(); $('#boothBanner').textContent = '';
   if ($('#boothResult').classList.contains('hidden')) showBoothWait();
   boothMsg('Camera disconnected — waiting for it to reconnect…');
 }
@@ -1205,6 +1309,12 @@ async function startSession() {
   const lv = $('#remoteVideo'), aspect = (lv.clientWidth && lv.clientHeight) ? lv.clientWidth / lv.clientHeight : 0;
   const shots = [];
   try {
+    // "Get ready!" right after Tap to Start
+    setBanner(total > 1 ? `Photo 1 of ${total}` : 'Get ready!');
+    showFunBanner('Get ready!', total > 1 ? '4 photos coming up' : 'Here we go!');
+    await sleep(2000);
+    hideFunBanner();
+    if (booth.abort) throw new Error('abort');
     for (let i = 0; i < total; i++) {
       setBanner(total > 1 ? `Photo ${i + 1} of ${total}` : 'Get ready!');
       for (let n = booth.delay; n >= 1; n--) {
@@ -1224,9 +1334,11 @@ async function startSession() {
       shots.push({ hi, low, f });
       if (i < total - 1) {                       // 2-second pause between shots
         await sleep(450);                         // let the flash fade first
-        showNextBanner(true);
+        if (booth.abort) throw new Error('abort');
+        setBanner(`Photo ${i + 2} of ${total}`);
+        showFunBanner(nextBannerMessage(), `${pick(BANNER_SUBS)} · Photo ${i + 2} of ${total}`);
         await sleep(2000);
-        showNextBanner(false);
+        hideFunBanner();
       }
     }
     setBanner('');
@@ -1246,7 +1358,7 @@ async function startSession() {
   } finally {
     booth.busy = false;
     showCount(0); setBanner(''); boothSend({ t: 'count', n: 0 });
-    showNextBanner(false);
+    hideFunBanner();
     view($('#developing'), false);
     document.body.classList.remove('shooting');
   }
@@ -1430,6 +1542,7 @@ let pickUrls = [];
 document.querySelectorAll('.font-select').forEach(sel => {
   sel.innerHTML = FONTS.map(([n, stack]) => `<option value="${n}" style="font-family:${stack.replace(/"/g, "'")}">${n}</option>`).join('');
 });
+const zoomLabel = z => (+z <= 1 ? 'No zoom' : (+z).toFixed(1) + '×');
 function fillSettingsForm() {
   $('#line1Input').value = settings.line1; $('#line2Input').value = settings.line2;
   $('#paperColor').value = settings.paper;
@@ -1443,7 +1556,7 @@ function fillSettingsForm() {
   $('#showSecsVal').textContent = settings.showSecs + ' s';
   $('#awakeHours').value = settings.awakeHours;
   $('#awakeHoursVal').textContent = settings.awakeHours + ' h';
-  $('#zoomRange').value = settings.zoom; $('#zoomVal').textContent = (+settings.zoom).toFixed(1) + '×';
+  $('#zoomRange').value = settings.zoom; $('#zoomVal').textContent = zoomLabel(settings.zoom);
   $('#rotMode').value = settings.rotMode;
   $('#decorPlace').value = settings.decorPlace;
   $('#decorSize').value = settings.decorSize; $('#decorSizeVal').textContent = settings.decorSize;
@@ -1466,7 +1579,7 @@ function readSettingsForm() {
     settings.awakeHours = +$('#awakeHours').value; stayAwake(settings.awakeHours);
   }
   $('#awakeHoursVal').textContent = settings.awakeHours + ' h';
-  settings.zoom = +$('#zoomRange').value; $('#zoomVal').textContent = settings.zoom.toFixed(1) + '×';
+  settings.zoom = +$('#zoomRange').value; $('#zoomVal').textContent = zoomLabel(settings.zoom);
   settings.rotMode = $('#rotMode').value;
   settings.decorPlace = $('#decorPlace').value;
   settings.decorSize = +$('#decorSize').value; $('#decorSizeVal').textContent = settings.decorSize;
