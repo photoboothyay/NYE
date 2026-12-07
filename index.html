@@ -31,7 +31,7 @@ button:disabled{opacity:.4;cursor:default}
 .screen.active{display:block}
 
 /* ---------- Home (landing page) ---------- */
-#home{background:
+#home,.fun-bg{background:
   radial-gradient(circle at 12% 18%,rgba(124,77,255,.55),transparent 42%),
   radial-gradient(circle at 88% 22%,rgba(0,212,200,.45),transparent 40%),
   radial-gradient(circle at 20% 88%,rgba(255,200,40,.35),transparent 40%),
@@ -56,29 +56,36 @@ h1{font-size:clamp(54px,12vw,120px);font-weight:900;letter-spacing:-.03em;line-h
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 .sub{color:#c9c6e6;font-size:17px;max-width:460px;line-height:1.4}
-.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:10px;width:100%;max-width:720px}
-.card{flex:1 1 260px;max-width:340px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:22px;
-  padding:26px 22px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#goCam{border-color:rgba(0,224,198,.55)}
-#goBooth{border-color:rgba(179,136,255,.6)}
-.card:active{transform:scale(.97)}
-.card svg{width:38px;height:38px;margin-bottom:6px}
-#goCam svg{color:#00e0c6}
-#goBooth svg{color:#b388ff}
-.card-t{font-size:22px;font-weight:800;color:#fff}
-.card-d{color:#c9c6e6;font-size:15px;line-height:1.35}
-.qr-card{display:flex;align-items:center;gap:18px;margin-top:6px;padding:14px 20px 14px 14px;border-radius:22px;
-  background:rgba(255,255,255,.08);border:2px solid rgba(255,210,61,.5);text-align:left;max-width:520px;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.qr-box{flex:none;width:150px;height:150px;background:#fff;border-radius:14px;padding:8px}
-.qr-box svg{width:100%;height:100%;display:block}
-.qr-text{display:flex;flex-direction:column;gap:6px;color:#c9c6e6;font-size:15px;line-height:1.35}
-.qr-text b{color:#fff;font-size:19px}
-.qr-text code{font-size:12px;color:#9e9bbf;word-break:break-all}
-@media (max-width:600px){ #homeQr{display:none} }   /* no point showing it on the phone itself */
-.wait-qr{display:flex;align-items:center;gap:16px;text-align:left;color:var(--muted);font-size:15px;max-width:460px}
-.wait-qr .qr-box{width:130px;height:130px}
+.start-here{margin-top:14px;padding:26px 70px;border-radius:999px;color:#fff;font-size:clamp(30px,5vw,48px);font-weight:900;
+  background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);border:3px solid rgba(255,255,255,.75);
+  text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 3px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.3);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -7px 0 rgba(0,0,0,.18),0 9px 0 #2e3a86,0 20px 40px rgba(0,0,0,.45);
+  transition:transform .08s,box-shadow .08s}
+.start-here:active{transform:translateY(7px);box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.18),0 2px 0 #2e3a86,0 8px 20px rgba(0,0,0,.4)}
+.alt-link{color:#c9c6e6;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:8px}
+/* small "Dave & Natasha's Photobooth" title */
+.brand{text-align:center;line-height:1;pointer-events:none}
+.brand .b-names{font-family:"Snell Roundhand","Bradley Hand","Brush Script MT",cursive;font-weight:700;color:#fff;
+  transform:rotate(-3deg);text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.45)}
+.brand .b-title{font-weight:900;letter-spacing:-.03em;
+  background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(0,0,0,.35))}
+.brand-mid .b-names{font-size:clamp(26px,4vw,40px)}
+.brand-mid .b-title{font-size:clamp(40px,6.5vw,68px)}
+.brand-corner{position:absolute;z-index:3;top:calc(12px + var(--sat));right:calc(74px + var(--sar))}
+.brand-corner .b-names{font-size:clamp(18px,2.4vw,26px)}
+.brand-corner .b-title{font-size:clamp(26px,3.6vw,40px)}
+/* pairing screen */
+.pair-card{display:flex;align-items:center;gap:34px;padding:24px 30px;border-radius:26px;flex-wrap:wrap;justify-content:center;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pair-qr{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;font-size:18px}
+.pair-qr .qr-box{width:min(260px,34vh);height:min(260px,34vh);background:#fff;border-radius:16px;padding:10px}
+.pair-qr .qr-box svg{width:100%;height:100%;display:block}
+.pair-code{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:330px}
+.pair-code p{color:#c9c6e6!important;font-size:15px!important}
+#boothWait .code-big{font-size:clamp(60px,9vw,118px);letter-spacing:.06em}
+#boothWait .dot{background:#7dff9f;box-shadow:0 0 10px #7dff9f}
+#boothWait .wait-status{color:#c9c6e6}
 .warn{background:#3a3010;border:1px solid #7a6420;color:#ffe08a;border-radius:14px;padding:12px 16px;
   font-size:14px;max-width:560px;line-height:1.4;text-align:left}
 
@@ -150,17 +157,17 @@ body.shooting .idle{display:none}
 .tap-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
   padding:34px 68px;border-radius:999px;color:#fff;white-space:nowrap;
   font-size:clamp(34px,6vw,66px);font-weight:900;letter-spacing:.01em;
-  background:linear-gradient(180deg,#7dff9f 0%,#2bf062 38%,#12c944 70%,#0ca536 100%);
-  border:2px solid #0b8f2f;
-  text-shadow:0 -1px 0 rgba(255,255,255,.45),0 3px 0 #0a7d29,0 5px 10px rgba(0,0,0,.35);
-  box-shadow:inset 0 4px 0 rgba(255,255,255,.65),inset 0 -8px 0 rgba(0,0,0,.18),
-             0 10px 0 #097a27,0 22px 44px rgba(0,0,0,.5);
+  background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);
+  border:3px solid rgba(255,255,255,.8);
+  text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 3px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.35);
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.6),inset 0 -8px 0 rgba(0,0,0,.18),
+             0 10px 0 #2e3a86,0 22px 44px rgba(0,0,0,.5);
   transition:transform .08s,box-shadow .08s}
-.tap-start::after{content:"";position:absolute;inset:-14px;border-radius:999px;border:4px solid rgba(43,240,98,.55);
+.tap-start::after{content:"";position:absolute;inset:-14px;border-radius:999px;border:4px solid rgba(77,163,255,.6);
   animation:ring 2.2s ease-out infinite;pointer-events:none}
 @keyframes ring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.12)}}
 .tap-start:active{transform:translate(-50%,calc(-50% + 8px));
-  box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.18),0 2px 0 #097a27,0 8px 20px rgba(0,0,0,.45)}
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.18),0 2px 0 #2e3a86,0 8px 20px rgba(0,0,0,.45)}
 .idle .waiting-note{position:absolute;left:50%;top:calc(50% + 90px);transform:translateX(-50%);color:#fff;font-weight:700;
   background:rgba(0,0,0,.55);padding:8px 14px;border-radius:999px;font-size:15px}
 .gear{position:absolute;z-index:3;top:calc(14px + var(--sat));right:calc(14px + var(--sar))}
@@ -190,6 +197,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 .range-row{display:flex;align-items:center;gap:12px}
 .range-row span{min-width:52px;text-align:right;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
 .foot-preview{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+.bg-preview,.zoom-preview{flex-shrink:0}
+.zoom-preview{position:relative;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.zoom-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zoom-preview span{position:relative;color:var(--muted);font-size:14px;padding:0 20px;text-align:center}
+.sub-h{color:var(--text)!important;font-weight:700;font-size:16px!important;margin-top:4px}
 .err{color:#ff8b7a;font-size:15px;min-height:20px;text-align:center}
 .ctl-group{flex:1 1 0;display:flex}
 .ctl-group.right{justify-content:flex-end}
@@ -241,9 +253,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 @keyframes bnWiggle{0%,100%{transform:rotate(var(--tilt))}50%{transform:rotate(calc(var(--tilt) * -1))}}
 @keyframes bnPulse{0%,100%{transform:rotate(var(--tilt)) scale(1)}50%{transform:rotate(var(--tilt)) scale(1.07)}}
 @keyframes bnFloat{0%,100%{transform:rotate(var(--tilt)) translateY(0)}50%{transform:rotate(var(--tilt)) translateY(-16px)}}
-@keyframes bnShake{0%,100%{transform:rotate(var(--tilt)) translateX(0)}25%{transform:rotate(var(--tilt)) translateX(-7px)}75%{transform:rotate(var(--tilt)) translateX(7px)}}
-@keyframes bnSwing{0%,100%{transform:rotate(calc(var(--tilt) - 4deg))}50%{transform:rotate(calc(var(--tilt) + 4deg))}}
-@keyframes bnJelly{0%,100%{transform:rotate(var(--tilt)) scale(1,1)}30%{transform:rotate(var(--tilt)) scale(1.08,.92)}60%{transform:rotate(var(--tilt)) scale(.95,1.05)}}
+@keyframes bnShake{0%,100%{transform:rotate(var(--tilt)) translateX(0)}25%{transform:rotate(var(--tilt)) translateX(-3px)}75%{transform:rotate(var(--tilt)) translateX(3px)}}
+@keyframes bnSwing{0%,100%{transform:rotate(calc(var(--tilt) - 2deg))}50%{transform:rotate(calc(var(--tilt) + 2deg))}}
+@keyframes bnJelly{0%,100%{transform:rotate(var(--tilt)) scale(1,1)}30%{transform:rotate(var(--tilt)) scale(1.04,.97)}60%{transform:rotate(var(--tilt)) scale(.98,1.02)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
 #flash.go{animation:flash .75s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
@@ -273,28 +285,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
     <div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="names">Dave &amp; Natasha’s</div>
     <h1>Photobooth</h1>
-    <p class="sub">Two devices on the same Wi-Fi. The iPhone is the camera, the iPad is the booth.</p>
     <div id="warnBox" class="warn hidden"></div>
-    <div class="cards">
-      <button class="card" id="goCam">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        <div class="card-t">Camera Mode</div>
-        <div class="card-d">Use on the iPhone. Streams live video to the booth and fires when the booth says so.</div>
-      </button>
-      <button class="card" id="goBooth">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-        <div class="card-t">Booth Display</div>
-        <div class="card-d">Use on the iPad. Shows the room code and live view, runs the countdown and makes the prints.</div>
-      </button>
-    </div>
-    <div id="homeQr" class="qr-card">
-      <div id="qrHome" class="qr-box"></div>
-      <div class="qr-text">
-        <b>Scan with the iPhone camera</b>
-        <span>Opens this page on the phone. Then tap <b style="font-size:inherit">Camera Mode</b>.</span>
-        <code id="qrHomeUrl"></code>
-      </div>
-    </div>
+    <button id="startHere" class="start-here">Start here</button>
+    <p id="startHint" class="sub">Tap on the iPad. You'll get a QR code to scan with the iPhone.</p>
+    <button id="altMode" class="alt-link">This is the iPhone camera →</button>
   </div>
 </div>
 
@@ -347,15 +341,22 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
     <p id="boothMsg" class="msg"></p>
   </div>
 
-  <div id="boothWait" class="setup hidden">
+  <div id="boothWait" class="setup fun-bg hidden">
     <button class="back" data-exit>‹ Exit</button>
-    <div class="room-label">Room code</div>
-    <div id="codeBig" class="code-big">----</div>
-    <p>On the iPhone, open this page, choose <b>Camera Mode</b> and enter this code.</p>
-    <div class="wait-qr"><div id="qrRoom" class="qr-box"></div>
-      <span>Or scan this with the iPhone camera — it opens Camera Mode with the code already filled in.</span></div>
-    <div class="wait-status"><span class="dot"></span><span id="waitStatus">Waiting for camera…</span></div>
-    <div class="row" style="margin-top:10px"><button id="newCodeBtn" class="btn">New Code</button></div>
+    <div class="brand brand-mid"><div class="b-names">Dave &amp; Natasha’s</div><div class="b-title">Photobooth</div></div>
+    <div class="pair-card">
+      <div class="pair-qr">
+        <div id="qrRoom" class="qr-box"></div>
+        <b>Scan with the iPhone camera</b>
+      </div>
+      <div class="pair-code">
+        <div class="room-label">Room code</div>
+        <div id="codeBig" class="code-big">----</div>
+        <p>Or open this page on the iPhone, tap <b>This is the iPhone camera</b> and enter the code.</p>
+      </div>
+    </div>
+    <div class="wait-status"><span class="dot"></span><span id="waitStatus">Waiting for the iPhone…</span></div>
+    <div class="row"><button id="newCodeBtn" class="btn">New Code</button></div>
   </div>
 
   <div id="boothLive" class="live hidden">
@@ -364,6 +365,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       <button id="gearBtn" class="icon-btn gear" aria-label="Settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </button>
+      <div class="brand brand-corner"><div class="b-names">Dave &amp; Natasha’s</div><div class="b-title">Photobooth</div></div>
       <button id="tapStart" class="tap-start">Tap to Start</button>
       <div id="idleNote" class="waiting-note hidden">Waiting for video…</div>
       <div class="booth-controls">
@@ -407,6 +409,23 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
     <div class="sheet">
       <h3>Booth Settings</h3>
 
+      <h4>Camera zoom</h4>
+      <div class="zoom-preview bg-preview"><video id="zoomPreview" playsinline webkit-playsinline autoplay muted></video>
+        <span id="zoomPreviewNote">Connect the iPhone to see the camera here</span></div>
+      <label class="set-row">Zoom: no zoom up to 3× (used every time the camera starts)<div class="range-row"><input id="zoomRange" type="range" min="1" max="3" step="0.1"><span id="zoomVal" style="min-width:92px"></span></div></label>
+      <label class="set-row">Orientation<select id="rotMode" class="field">
+        <option value="auto">Automatic (fix upside-down iPhone)</option>
+        <option value="off">Never rotate</option>
+        <option value="flip">Always rotate 180°</option>
+      </select></label>
+
+      <h4>Show finished photos for</h4>
+      <div class="range-row"><input id="showSecs" type="range" min="0" max="20" step="1"><span id="showSecsVal"></span></div>
+
+      <h4>Keep screens awake</h4>
+      <p style="color:var(--muted);font-size:14px">The iPad and iPhone won't go to sleep for this many hours after the last photo.</p>
+      <div class="range-row"><input id="awakeHours" type="range" min="1" max="10" step="1"><span id="awakeHoursVal"></span></div>
+
       <h4>Start screen background</h4>
       <div id="bgPreview" class="bg-preview"></div>
       <label class="btn primary" style="cursor:pointer">Choose from iPad Photos…
@@ -416,15 +435,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       <div id="bgPickGrid" class="pick-grid"></div>
       <button id="bgReset" class="btn">Use Default Background</button>
 
-      <h4>Camera</h4>
-      <label class="set-row">Zoom: no zoom up to 3× (used every time the camera starts)<div class="range-row"><input id="zoomRange" type="range" min="1" max="3" step="0.1"><span id="zoomVal" style="min-width:92px"></span></div></label>
-      <label class="set-row">Orientation<select id="rotMode" class="field">
-        <option value="auto">Automatic (fix upside-down iPhone)</option>
-        <option value="off">Never rotate</option>
-        <option value="flip">Always rotate 180°</option>
-      </select></label>
-
-      <h4>Decoration image</h4>
+      <h4>Photo strip design</h4>
+      <label class="set-row inline">Strip background color<input id="paperColor" type="color"></label>
+      <p class="sub-h">Decoration image</p>
       <div id="decorPreview" class="bg-preview" style="background-size:contain;background-color:#fff"></div>
       <label class="btn primary" style="cursor:pointer">Choose Image from iPad Photos…
         <input id="decorFile" type="file" accept="image/*" hidden>
@@ -436,8 +449,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       <label class="set-row" id="decorSizeRow">Image height (below the photos)<div class="range-row"><input id="decorSize" type="range" min="60" max="500" step="10"><span id="decorSizeVal"></span></div></label>
       <button id="decorRemove" class="btn">Remove Decoration Image</button>
 
-      <h4>Photo strip</h4>
-      <label class="set-row inline">Strip background color<input id="paperColor" type="color"></label>
       <div class="line-box">
         <b>Text line 1</b>
         <input id="line1Input" class="field" type="text" maxlength="50" placeholder="Line 1 (blank = PHOTOBOOTH)">
@@ -466,13 +477,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       </div>
       <p style="color:var(--muted);font-size:13px">Preview of the bottom of the photo / strip:</p>
       <canvas id="footPreview" class="foot-preview"></canvas>
-
-      <h4>Show finished photos for</h4>
-      <div class="range-row"><input id="showSecs" type="range" min="0" max="20" step="1"><span id="showSecsVal"></span></div>
-
-      <h4>Keep screens awake</h4>
-      <p style="color:var(--muted);font-size:14px">The iPad and iPhone won't go to sleep for this many hours after the last photo.</p>
-      <div class="range-row"><input id="awakeHours" type="range" min="1" max="10" step="1"><span id="awakeHoursVal"></span></div>
 
       <h4>Saved photos</h4>
       <button id="galleryBtn" class="btn"><span>Open Saved Photos (<span id="galCount">0</span>)</span></button>
@@ -533,9 +537,6 @@ function renderQr(el, text) {
     el.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
   } catch (e) { el.textContent = ''; }
 }
-renderQr($('#qrHome'), pageUrl());
-$('#qrHomeUrl').textContent = location.protocol === 'https:' ? pageUrl()
-  : 'Note: put this page on an https:// address so the iPhone can use its camera.';
 // Opened from the booth's QR code (#cam=1234): go straight to Camera Mode with the code filled in
 function openFromQr() {
   const m = location.hash.match(/cam=(\d{4})/);
@@ -611,60 +612,70 @@ function showCount(n) {
 }
 /* ---------- Fun banners: random message + random look, never the same sequence ---------- */
 const BANNER_MSGS = [
-  'Strike a pose! 💃', 'Make your silliest face! 🤪', 'Squeeze in tight! 🤗', 'Everybody say CHEESE! 🧀',
-  'Pretend you just won the lottery! 💰', 'Show us your best dance move! 🕺', 'Act surprised! 😱',
-  'Look like movie stars! 🌟', 'Bunny ears time! 🐰', 'Superhero pose! 🦸', 'Everyone point at the camera! 👉',
-  'Try not to blink! 👀', 'Big group hug! 🫂', 'Pretend it’s super windy! 🌪️', 'Jump shot! (Or at least try) 🦘',
-  'Channel your inner rock star! 🤘', 'Pout like a supermodel! 💋', 'Show off those muscles! 💪',
-  'You’re on a roller coaster! 🎢', 'Look shocked at your neighbor! 😲', 'Peace signs up! ✌️',
-  'Best fake laugh, go! 😂', 'Something smells funny… 🤢', 'Zombie mode activated! 🧟', 'Tilt those heads! 🙃',
-  'Hands in the air! 🙌', 'Look mysterious… 🕵️', 'Blow a kiss! 😘', 'Do the robot! 🤖', 'You’re underwater! 🐠',
-  'Make an animal face! 🐵', 'Air guitar solo! 🎸', 'Two thumbs up! 👍', 'Act like royalty! 👑',
-  'Smile with your eyes! 😏', 'Look like you just woke up! 😴', 'Point at the best-looking one! 😎',
-  'Brrr! Pretend you’re freezing! 🥶', 'It’s SO hot in here! 🥵', 'Cheesy prom pose! 🌹', 'Pirate faces! Arrr! 🏴‍☠️',
-  'Make a heart with your hands! 🫶', 'Freeze like statues! 🗿', 'Back-to-back spy pose! 🕶️',
-  'You’re on a game show! 🎤', 'Give it some sass! 💅', 'Everyone look up! ☁️', 'Ride an invisible horse! 🐴',
-  'Everyone wink! 😉', 'Boy band / girl group pose! 🎶', 'The floor is lava! 🌋', 'Make it awkward! 😬',
-  'Happy dance time! 🥳', 'Fancy family portrait! 🖼️', 'Copy the person on your left! 👯', 'Front row at a concert! 🎉',
-  'Selfie face! 🤳', 'Be a flamingo — one leg! 🦩', 'Dramatic soap opera stare! 🎭', 'Biggest smile ever! 😁',
-  'Go wild! 🦁', 'Pretend you’re a cat! 🐱', 'Stare like it owes you money! 🤨', 'Fake sneeze! 🤧',
-  'Look like a boss! 💼', 'Pretend you’re flying! 🦅', 'Victory pose! 🏆', 'Show us your best side! ✨'
+  'Strike a pose! 💃', 'Silliest face ever! 🤪', 'Squeeze in tight! 🤗', 'Say CHEESE! 🧀',
+  'You won the lottery! 💰', 'Best dance move! 🕺', 'Act surprised! 😱', 'Movie star glamour! 🌟',
+  'Bunny ears time! 🐰', 'Superhero pose! 🦸', 'Point at the camera! 👉', 'Don’t blink! 👀',
+  'Big group hug! 🫂', 'It’s super windy! 🌪️', 'Jump shot! 🦘', 'Rock star mode! 🤘',
+  'Supermodel pout! 💋', 'Flex those muscles! 💪', 'Roller coaster faces! 🎢', 'Shocked at your neighbor! 😲',
+  'Peace signs up! ✌️', 'Best fake laugh! 😂', 'Something smells funny… 🤢', 'Zombie mode! 🧟',
+  'Tilt those heads! 🙃', 'Hands in the air! 🙌', 'Look mysterious… 🕵️', 'Blow a kiss! 😘',
+  'Do the robot! 🤖', 'You’re underwater! 🐠', 'Animal faces! 🐵', 'Air guitar solo! 🎸',
+  'Two thumbs up! 👍', 'Act like royalty! 👑', 'Smile with your eyes! 😏', 'Just woke up! 😴',
+  'Point at the cutest! 😎', 'Brrr, you’re freezing! 🥶', 'It’s SO hot! 🥵', 'Cheesy prom pose! 🌹',
+  'Pirate faces! Arrr! 🏴‍☠️', 'Hand hearts! 🫶', 'Freeze like statues! 🗿', 'Secret agent pose! 🕶️',
+  'Game show winners! 🎤', 'Give some sass! 💅', 'Everyone look up! ☁️', 'Ride invisible horses! 🐴',
+  'Everyone wink! 😉', 'Boy band pose! 🎶', 'The floor is lava! 🌋', 'Make it awkward! 😬',
+  'Happy dance time! 🥳', 'Fancy family portrait! 🖼️', 'Copy your neighbor! 👯', 'Front row concert! 🎉',
+  'Selfie face! 🤳', 'Flamingo pose! 🦩', 'Dramatic soap opera stare! 🎭', 'Biggest smile ever! 😁',
+  'Go wild! 🦁', 'Pretend you’re cats! 🐱', 'Suspicious side-eye! 🤨', 'Fake sneeze! 🤧',
+  'Look like bosses! 💼', 'You’re flying! 🦅', 'Victory pose! 🏆', 'Show your best side! ✨'
 ];
 const BANNER_SUBS = ['Nice one!', 'Looking good!', 'Love it!', 'Nailed it!', 'Fabulous!', 'So good!', 'Ooh la la!',
   'Gorgeous!', 'Wow!', 'Iconic!', 'Yesss!', 'Legendary!', 'Superstars!', 'Picture perfect!'];
 const BANNER_THEMES = [
-  { bg: 'linear-gradient(135deg,#ff3d7f,#ff8a3d 50%,#ffd23d)', fg: '#fff', bd: '#fff' },
-  { bg: 'linear-gradient(135deg,#00c6ff,#0072ff)', fg: '#fff', bd: '#fff' },
-  { bg: 'linear-gradient(135deg,#7f00ff,#e100ff)', fg: '#fff', bd: '#ffe600' },
-  { bg: 'linear-gradient(135deg,#11998e,#38ef7d)', fg: '#fff', bd: '#fff' },
-  { bg: '#ffe600', fg: '#111', bd: '#111', dark: true },
-  { bg: 'linear-gradient(135deg,#f953c6,#b91d73)', fg: '#fff', bd: '#ffd1f0' },
-  { bg: 'repeating-linear-gradient(45deg,#ff4d4d 0 26px,#ff7a7a 26px 52px)', fg: '#fff', bd: '#fff' },
-  { bg: 'repeating-linear-gradient(-45deg,#161616 0 22px,#262626 22px 44px)', fg: '#39ff14', bd: '#39ff14' },
-  { bg: 'linear-gradient(135deg,#fceabb,#f8b500)', fg: '#5a2d00', bd: '#fff', dark: true },
-  { bg: 'radial-gradient(circle at 30% 30%,#ff9a9e,#fad0c4 60%,#fbc2eb)', fg: '#7a1f5c', bd: '#fff', dark: true },
-  { bg: 'linear-gradient(135deg,#43e97b,#38f9d7)', fg: '#064d2c', bd: '#fff', dark: true },
-  { bg: 'linear-gradient(135deg,#fa709a,#fee140)', fg: '#fff', bd: '#fff' },
-  { bg: 'linear-gradient(135deg,#30cfd0,#330867)', fg: '#fff', bd: '#30cfd0' },
-  { bg: 'radial-gradient(#fff 4px,transparent 5px) 0 0/26px 26px,#ff6f00', fg: '#fff', bd: '#fff' },
-  { bg: 'linear-gradient(90deg,#ff3b3b,#ff9900,#ffd600,#2ecc40,#3399ff,#9b4dff)', fg: '#fff', bd: '#fff' },
-  { bg: '#111', fg: '#ffd23d', bd: '#ffd23d' },
-  { bg: 'linear-gradient(135deg,#a1c4fd,#c2e9fb)', fg: '#1a3a6b', bd: '#fff', dark: true },
-  { bg: 'linear-gradient(135deg,#ff512f,#dd2476)', fg: '#fff', bd: '#ffe0a3' },
-  { bg: 'radial-gradient(rgba(255,255,255,.35) 3px,transparent 4px) 0 0/18px 18px,linear-gradient(135deg,#6a11cb,#2575fc)', fg: '#fff', bd: '#fff' },
-  { bg: 'linear-gradient(135deg,#f7971e,#ffd200)', fg: '#3b1d00', bd: '#3b1d00', dark: true }
+  // white text on deep colours
+  { bg: 'linear-gradient(135deg,#5b21b6,#7c3aed)', fg: '#ffffff', bd: '#e9d5ff' },
+  { bg: 'linear-gradient(135deg,#1e3a8a,#2563eb)', fg: '#ffffff', bd: '#bfdbfe' },
+  { bg: 'linear-gradient(135deg,#064e3b,#047857)', fg: '#ffffff', bd: '#6ee7b7' },
+  { bg: 'linear-gradient(135deg,#831843,#a21caf)', fg: '#ffffff', bd: '#f5d0fe' },
+  { bg: 'linear-gradient(135deg,#155e75,#0e7490)', fg: '#ffffff', bd: '#a5f3fc' },
+  { bg: 'linear-gradient(135deg,#3730a3,#6d28d9)', fg: '#ffffff', bd: '#fde047' },
+  { bg: 'repeating-linear-gradient(45deg,#312e81 0 26px,#3730a3 26px 52px)', fg: '#ffffff', bd: '#ffffff' },
+  { bg: 'radial-gradient(rgba(255,255,255,.10) 4px,transparent 5px) 0 0/26px 26px,#1e40af', fg: '#ffffff', bd: '#ffffff' },
+  // bright text on near-black
+  { bg: 'repeating-linear-gradient(-45deg,#111 0 22px,#1c1c1c 22px 44px)', fg: '#39ff14', bd: '#39ff14' },
+  { bg: '#111111', fg: '#ffd23d', bd: '#ffd23d' },
+  { bg: 'linear-gradient(135deg,#0c0a20,#1e1b4b)', fg: '#67e8f9', bd: '#67e8f9' },
+  { bg: 'linear-gradient(135deg,#1e1b4b,#312e81)', fg: '#fde047', bd: '#fde047' },
+  { bg: '#18181b', fg: '#f9a8d4', bd: '#f9a8d4' },
+  { bg: 'linear-gradient(135deg,#4c1d95,#581c87)', fg: '#fde047', bd: '#fde047' },
+  // dark text on bright / pastel colours
+  { bg: '#ffe600', fg: '#111111', bd: '#111111' },
+  { bg: 'linear-gradient(135deg,#fde68a,#fbbf24)', fg: '#3b1d00', bd: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#fbcfe8,#f9a8d4)', fg: '#4a044e', bd: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#6ee7b7,#5eead4)', fg: '#064e3b', bd: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#bfdbfe,#a5f3fc)', fg: '#1e3a8a', bd: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#e9d5ff,#c4b5fd)', fg: '#3b0764', bd: '#ffffff' },
+  { bg: 'linear-gradient(135deg,#d9f99d,#fde047)', fg: '#1a2e05', bd: '#1a2e05' },
+  { bg: 'linear-gradient(135deg,#fed7aa,#fdba74)', fg: '#431407', bd: '#ffffff' },
+  { bg: 'linear-gradient(90deg,#fde68a,#bbf7d0,#a5f3fc,#c7d2fe,#f5d0fe)', fg: '#1f1147', bd: '#ffffff' },
+  { bg: 'radial-gradient(rgba(255,255,255,.35) 4px,transparent 5px) 0 0/26px 26px,#99f6e4', fg: '#134e4a', bd: '#ffffff' }
 ];
-const BANNER_FONTS = [
+const BANNER_FONTS = [                          // bold, easy-to-read fonts only
   '"Arial Rounded MT Bold","Helvetica Neue",sans-serif', '"Marker Felt","Comic Sans MS",cursive',
-  '"Chalkboard SE","Comic Sans MS",cursive', 'Futura,"Trebuchet MS",sans-serif', '"Avenir Next","Helvetica Neue",sans-serif',
-  '"American Typewriter","Courier New",monospace', 'Noteworthy,"Comic Sans MS",cursive',
-  '-apple-system,"Helvetica Neue",sans-serif', 'Copperplate,Georgia,serif', 'Georgia,serif'
+  '"Chalkboard SE","Comic Sans MS",cursive', 'Futura,"Trebuchet MS",sans-serif',
+  '"Avenir Next","Helvetica Neue",sans-serif', '-apple-system,"Helvetica Neue",sans-serif'
 ];
 const BANNER_SHAPES = ['28px', '999px', '10px', '48px 10px 48px 10px', '4px', '64px', '10px 48px 10px 48px'];
 const BANNER_IN = ['bnPop', 'bnDrop', 'bnRise', 'bnSlideL', 'bnSlideR', 'bnSpin', 'bnZoom', 'bnFlip', 'bnSquash'];
 const BANNER_IDLE = ['bnWiggle', 'bnPulse', 'bnFloat', 'bnShake', 'bnSwing', 'bnJelly'];
 const DOT_COLORS = ['#3dd6ff', '#7dff9f', '#fff', '#b36bff', '#ffd23d', '#ff5ca8', '#ff8a3d'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
+function lum(hex) {                               // relative brightness of a #rrggbb colour
+  const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+    .map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
 
 // A shuffled "deck" saved on the iPad: every message is used once before any repeat,
 // in a new random order each time round, so later groups see different banners.
@@ -686,6 +697,7 @@ function showFunBanner(text, sub) {
   let ti; do { ti = Math.floor(Math.random() * BANNER_THEMES.length); } while (ti === lastTheme);
   lastTheme = ti;
   const th = BANNER_THEMES[ti];
+  const lightText = lum(th.fg) > 0.4;
   nb.innerHTML = '';
   for (let k = 0; k < 6; k++) {                       // twinkling dots around the edge
     const d = document.createElement('i'), side = k % 4;
@@ -701,12 +713,13 @@ function showFunBanner(text, sub) {
   nb.appendChild(document.createTextNode(text));
   Object.assign(nb.style, {
     background: th.bg, color: th.fg, borderColor: th.bd,
-    borderStyle: Math.random() < .25 ? 'dashed' : 'solid',
+    borderStyle: 'solid',
     borderRadius: pick(BANNER_SHAPES), fontFamily: pick(BANNER_FONTS),
-    textShadow: th.dark ? '0 2px 0 rgba(255,255,255,.45)' : '0 3px 0 rgba(0,0,0,.28)',
+    textShadow: lightText ? '0 0 2px rgba(0,0,0,.85),0 2px 0 rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.35)'
+                          : '0 0 2px rgba(255,255,255,.9),0 0 10px rgba(255,255,255,.55)',
     boxShadow: `0 0 0 ${6 + Math.floor(Math.random() * 8)}px ${th.bd}55, 0 18px 50px rgba(0,0,0,.5)`
   });
-  nb.style.setProperty('--tilt', (Math.random() * 12 - 6).toFixed(1) + 'deg');
+  nb.style.setProperty('--tilt', (Math.random() * 8 - 4).toFixed(1) + 'deg');
   nb.style.animation = 'none'; void nb.offsetWidth;
   nb.style.animation = `${pick(BANNER_IN)} .6s cubic-bezier(.2,1.4,.4,1) both, ` +
                        `${pick(BANNER_IDLE)} ${(0.9 + Math.random() * .8).toFixed(2)}s ease-in-out .6s infinite`;
@@ -924,10 +937,10 @@ function captureFrame(v, rot, dz) {
 const cam = { stream: null, peer: null, conn: null, call: null, facing: 'environment', code: '', retry: null, active: false, flipping: false, resultBlob: null,
               zoom: 1.5, dz: 1, rotMode: 'auto', autoRot: 0, rot: 0 };
 
-$('#goCam').addEventListener('click', () => {
+function openCameraMode() {
   showScreen('cam');
   $('#codeInput').value = localStorage.getItem('pb-code') || '';
-});
+}
 $('#codeInput').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
 
 function camPill(text, ok) { const p = $('#camPill'); p.textContent = text; p.classList.toggle('ok', !!ok); }
@@ -1204,20 +1217,31 @@ const saveSettings = () => { try { localStorage.setItem('pb-settings', JSON.stri
 const booth = { peer: null, conn: null, call: null, code: '', facing: 'environment', mode: 'strip', delay: +(localStorage.getItem('pb-delay') || 5),
                 busy: false, abort: false, live: false, pending: {}, attempts: 0, result: null, resultUrl: null };
 
-$('#goBooth').addEventListener('click', () => showScreen('booth'));
+/* Landing page: "Start here" sets this device up as the booth (on an iPhone it opens Camera Mode) */
+const isPhone = /iPhone|iPod|Android.+Mobile/.test(navigator.userAgent);
+if (isPhone) {
+  $('#startHint').textContent = 'Tap to use this iPhone as the camera.';
+  $('#altMode').textContent = 'Use this device as the booth display instead →';
+}
+$('#startHere').addEventListener('click', () => { if (isPhone) openCameraMode(); else startBooth(); });
+$('#altMode').addEventListener('click', () => { if (isPhone) startBooth(); else openCameraMode(); });
 
 function boothMsg(text) { $('#boothMsg').textContent = text; $('#waitStatus').textContent = text; }
 function newCode() { return String(Math.floor(1000 + Math.random() * 9000)); }
 
-$('#boothStart').addEventListener('click', () => {
+function startBooth() {
+  showScreen('booth');
   if (!hasPeer()) { boothMsg('PeerJS did not load — this page needs internet for pairing.'); return; }
   role = 'booth';
+  showBoothWait();
+  boothMsg('Opening room…');
   stayAwake(settings.awakeHours);
   $('#remoteVideo').play().catch(() => {});   // prime media playback inside a user gesture
   $('#boothStart').disabled = true;
   const saved = localStorage.getItem('pb-booth-code');
   openBooth(/^\d{4}$/.test(saved || '') ? saved : newCode());
-});
+}
+$('#boothStart').addEventListener('click', startBooth);
 $('#newCodeBtn').addEventListener('click', () => { booth.attempts = 0; dropCamera(); openBooth(newCode()); });
 
 function openBooth(code) {
@@ -1233,7 +1257,7 @@ function openBooth(code) {
     localStorage.setItem('pb-booth-code', code);
     $('#codeBig').textContent = code;
     renderQr($('#qrRoom'), pageUrl() + '#cam=' + code);
-    boothMsg('Waiting for camera…');
+    boothMsg('Waiting for the iPhone to connect…');
     if (!booth.live) showBoothWait();
   });
   peer.on('connection', conn => { if (booth.peer === peer) onBoothConn(conn); });
@@ -1317,7 +1341,16 @@ function cameraGone() {
 
 function applyRemoteTransform() {
   setVideoTransform($('#remoteVideo'), booth.facing === 'user', booth.rot || 0, booth.dz || 1);
+  setVideoTransform($('#zoomPreview'), booth.facing === 'user', booth.rot || 0, booth.dz || 1);
 }
+// Live camera preview inside Settings, so the zoom can be judged while sliding
+function startZoomPreview() {
+  const src = $('#remoteVideo').srcObject, pv = $('#zoomPreview');
+  view($('#zoomPreviewNote'), !src);
+  pv.srcObject = src || null;
+  if (src) { applyRemoteTransform(); pv.play().catch(() => {}); }
+}
+function stopZoomPreview() { $('#zoomPreview').srcObject = null; }
 function sendCfg() { boothSend({ t: 'cfg', zoom: settings.zoom, rotMode: settings.rotMode, awakeHours: settings.awakeHours }); }
 function boothSend(m) { if (booth.conn && booth.conn.open) { try { booth.conn.send(m); } catch (e) {} } }
 
@@ -1672,6 +1705,7 @@ function drawFooterPreview() {
 
 async function openSettings() {
   fillSettingsForm();
+  startZoomPreview();
   drawFooterPreview();
   await loadBackground();
   refreshGalCount();
@@ -1697,7 +1731,7 @@ $('#bgReset').addEventListener('click', async () => {
   await dbTx(SETTINGS, 'readwrite', st => st.delete('bg')).catch(() => {});
   await loadBackground(); toast('Default background restored');
 });
-$('#settingsDone').addEventListener('click', () => { readSettingsForm(); view($('#settingsModal'), false); });
+$('#settingsDone').addEventListener('click', () => { readSettingsForm(); stopZoomPreview(); view($('#settingsModal'), false); });
 $('#exitBoothBtn').addEventListener('click', () => location.reload());
 
 let galFiles = [], galUrls = [];
