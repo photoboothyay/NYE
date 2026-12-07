@@ -15,7 +15,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <style>
 :root{
   --bg:#0d0d0f; --panel:#17171b; --panel2:#202026; --line:#2c2c33;
-  --text:#f5f1e8; --muted:#9b978e; --accent:#ff5b45; --accent2:#ffcf5c; --ok:#46d18a;
+  --text:#f5f1e8; --muted:#9b978e; --accent:#4da3ff; --accent2:#ffcf5c; --ok:#46d18a;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
 }
@@ -99,10 +99,23 @@ h1{font-size:clamp(54px,12vw,120px);font-weight:900;letter-spacing:-.03em;line-h
 .code-input{width:260px;font-size:58px;font-weight:800;text-align:center;letter-spacing:.25em;padding:12px 0 12px .25em;
   background:var(--panel);border:2px solid var(--line);border-radius:18px;color:var(--text);outline:none;
   font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}
-.code-input:focus{border-color:var(--accent)}
+.code-input:focus{border-color:#4da3ff}
+#camSetup .code-input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+#camSetup h2{color:#fff}
+#camSetup p{color:#c9c6e6}
+#camSetup .back{color:#c9c6e6}
+.brand-cam{right:calc(16px + var(--sar))}
+.cam-cover{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  padding:24px}
+.brand-center .b-names{font-size:clamp(34px,10vw,64px)}
+.brand-center .b-title{font-size:clamp(48px,15vw,110px)}
+.cam-status{background:rgba(255,255,255,.08);color:#c9c6e6;font-size:13px;font-weight:600}
+.cam-go{font-size:22px;padding:20px 30px;margin-top:6px;max-width:92vw}
+.cam-go:disabled{opacity:.6}
 .btn{border-radius:16px;padding:15px 22px;font-size:17px;font-weight:700;background:var(--panel2);
   border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);border:2px solid rgba(255,255,255,.6);color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 3px rgba(0,0,0,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
 .btn.big{font-size:19px;padding:18px 28px;min-width:280px}
 .btn:active:not(:disabled){transform:scale(.97)}
 .msg{min-height:22px;color:var(--accent2)!important;font-size:15px!important}
@@ -145,7 +158,8 @@ h1{font-size:clamp(54px,12vw,120px);font-weight:900;letter-spacing:-.03em;line-h
   background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .shutter{width:86px;height:86px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;flex:none;
   box-shadow:0 4px 20px rgba(0,0,0,.4)}
-.shutter span{width:66px;height:66px;border-radius:50%;background:var(--accent);transition:transform .12s}
+.shutter span{width:66px;height:66px;border-radius:50%;background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(0,0,0,.18);transition:transform .12s}
 .shutter:active:not(:disabled) span{transform:scale(.86)}
 
 .booth-controls{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
@@ -309,27 +323,29 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 
 <!-- ================= CAMERA (iPhone) ================= -->
 <div id="cam" class="screen">
-  <div id="camSetup" class="setup">
+  <div id="camSetup" class="setup fun-bg">
     <button class="back" data-exit>‹ Back</button>
+    <div class="brand brand-corner brand-cam"><div class="b-names">Dave &amp; Natasha’s</div><div class="b-title">Photobooth</div></div>
     <h2>Camera Mode</h2>
     <p>Enter the 4-digit room code shown on the booth display.</p>
     <input id="codeInput" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" autocomplete="off">
-    <button id="camStart" class="btn primary big">Tap to Connect &amp; Start Camera</button>
+    <button id="camStart" class="start-here cam-go">Tap to Connect &amp; Start Camera</button>
     <p id="camMsg" class="msg"></p>
   </div>
 
   <div id="camLive" class="live hidden">
     <video id="localVideo" playsinline webkit-playsinline autoplay muted></video>
-    <div class="topbar">
-      <button class="icon-btn" data-exit aria-label="Exit">✕</button>
-      <div id="camPill" class="pill">Connecting…</div>
+    <!-- The camera keeps running underneath; the phone just shows the title -->
+    <div class="cam-cover fun-bg">
+      <div class="brand brand-center"><div class="b-names">Dave &amp; Natasha’s</div><div class="b-title">Photobooth</div></div>
+      <div id="camPill" class="pill cam-status">Connecting…</div>
     </div>
     <div id="camBanner" class="banner"></div>
     <div class="cam-controls">
       <button id="flipBtn" class="icon-btn lg" aria-label="Switch camera">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3l-2-3H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13.5a3 3 0 0 1 5.2-2"/><polyline points="14.5 9.5 14.5 11.7 12.3 11.7"/><path d="M15 12.5a3 3 0 0 1-5.2 2"/><polyline points="9.5 16.5 9.5 14.3 11.7 14.3"/></svg>
       </button>
-      <button id="camShutter" class="shutter" disabled aria-label="Start booth countdown"><span></span></button>
+      <button id="camShutter" class="shutter hidden" disabled aria-label="Start booth countdown"><span></span></button>
       <div style="width:58px"></div>
     </div>
   </div>
@@ -1184,8 +1200,7 @@ function tuneBitrate(pc) {
 function onCamData(m) {
   if (!m || !m.t) return;
   switch (m.t) {
-    case 'count':  if (m.n) view($('#camResult'), false); showCount(m.n); break;
-    case 'flash':  flash(); break;
+    case 'count':  if (m.n) view($('#camResult'), false); break;   // countdown is shown on the iPad only
     case 'snap':   captureAndSend(m.id); stayAwake(); break;
     case 'useBack': useBackCamera(); break;
     case 'cfg':
