@@ -73,11 +73,10 @@ h1 span{color:var(--accent)}
 .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 
 /* ---------- Live views ---------- */
-.live{position:absolute;inset:0;background:#000}
+.live{position:absolute;inset:0;background:#000;overflow:hidden}
 .live video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 #localVideo{object-fit:cover}
-#remoteVideo{object-fit:contain}
-video.mirror{transform:scaleX(-1)}
+#remoteVideo{object-fit:cover}
 .topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;
   padding:calc(12px + var(--sat)) calc(14px + var(--sar)) 12px calc(14px + var(--sal));
   background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:5}
@@ -187,6 +186,25 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
   text-shadow:0 0 60px rgba(0,0,0,.6),0 8px 30px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
 #countNum.pop{animation:pop .9s ease-out both}
 @keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.92);opacity:.0}}
+.next-banner{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.next-banner .nb{position:relative;padding:28px 54px;border-radius:28px;text-align:center;color:#fff;
+  font-size:clamp(30px,6vw,72px);font-weight:900;line-height:1.05;letter-spacing:-.01em;max-width:90vw;
+  background:linear-gradient(135deg,#ff3d7f 0%,#ff8a3d 45%,#ffd23d 100%);
+  border:6px solid #fff;transform:rotate(-3deg);
+  text-shadow:0 3px 0 rgba(0,0,0,.25);
+  box-shadow:0 0 0 8px rgba(255,61,127,.35),0 18px 50px rgba(0,0,0,.5)}
+.next-banner .nb small{display:block;font-size:.42em;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.95;margin-bottom:6px}
+.next-banner .nb i{position:absolute;width:18px;height:18px;border-radius:50%;animation:twinkle .6s ease-in-out infinite alternate}
+.next-banner .nb i:nth-child(1){top:-12px;left:12%;background:#3dd6ff}
+.next-banner .nb i:nth-child(2){top:-14px;right:18%;background:#7dff9f;animation-delay:.2s}
+.next-banner .nb i:nth-child(3){bottom:-12px;left:30%;background:#fff;animation-delay:.4s}
+.next-banner .nb i:nth-child(4){bottom:-14px;right:10%;background:#b36bff;animation-delay:.1s}
+.next-banner .nb i:nth-child(5){top:40%;left:-12px;background:#ffd23d;animation-delay:.3s}
+.next-banner .nb i:nth-child(6){top:30%;right:-12px;background:#3dd6ff;animation-delay:.5s}
+@keyframes twinkle{from{transform:scale(.6)}to{transform:scale(1.25)}}
+.next-banner.show .nb{animation:bannerIn .55s cubic-bezier(.2,1.6,.4,1) both, wiggle 1.2s ease-in-out .55s infinite}
+@keyframes bannerIn{0%{transform:scale(.2) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(2deg) scale(1.04)}}
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
 #flash.go{animation:flash .75s ease-out}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
@@ -348,6 +366,26 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
       <div id="bgPickGrid" class="pick-grid"></div>
       <button id="bgReset" class="btn">Use Default Background</button>
 
+      <h4>Camera</h4>
+      <label class="set-row">Zoom<div class="range-row"><input id="zoomRange" type="range" min="1" max="3" step="0.1"><span id="zoomVal"></span></div></label>
+      <label class="set-row">Orientation<select id="rotMode" class="field">
+        <option value="auto">Automatic (fix upside-down iPhone)</option>
+        <option value="off">Never rotate</option>
+        <option value="flip">Always rotate 180°</option>
+      </select></label>
+
+      <h4>Decoration image</h4>
+      <div id="decorPreview" class="bg-preview" style="background-size:contain;background-color:#fff"></div>
+      <label class="btn primary" style="cursor:pointer">Choose Image from iPad Photos…
+        <input id="decorFile" type="file" accept="image/*" hidden>
+      </label>
+      <label class="set-row">Placement<select id="decorPlace" class="field">
+        <option value="border">Around the entire border</option>
+        <option value="below">Below the photos only</option>
+      </select></label>
+      <label class="set-row" id="decorSizeRow">Image height (below the photos)<div class="range-row"><input id="decorSize" type="range" min="60" max="500" step="10"><span id="decorSizeVal"></span></div></label>
+      <button id="decorRemove" class="btn">Remove Decoration Image</button>
+
       <h4>Photo strip</h4>
       <label class="set-row inline">Strip background color<input id="paperColor" type="color"></label>
       <div class="line-box">
@@ -376,11 +414,15 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
           <label>Size<div class="range-row"><input id="l2Size" type="range" min="14" max="140" step="1"><span id="l2SizeVal"></span></div></label>
         </div>
       </div>
-      <p style="color:var(--muted);font-size:13px">Preview of the bottom of the strip:</p>
+      <p style="color:var(--muted);font-size:13px">Preview of the bottom of the photo / strip:</p>
       <canvas id="footPreview" class="foot-preview"></canvas>
 
       <h4>Show finished photos for</h4>
       <div class="range-row"><input id="showSecs" type="range" min="0" max="20" step="1"><span id="showSecsVal"></span></div>
+
+      <h4>Keep screens awake</h4>
+      <p style="color:var(--muted);font-size:14px">The iPad and iPhone won't go to sleep for this many hours after the last photo.</p>
+      <div class="range-row"><input id="awakeHours" type="range" min="1" max="10" step="1"><span id="awakeHoursVal"></span></div>
 
       <h4>Saved photos</h4>
       <button id="galleryBtn" class="btn"><span>Open Saved Photos (<span id="galCount">0</span>)</span></button>
@@ -407,6 +449,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 <!-- Shared overlays -->
 <div id="countdown" class="countdown hidden"><span id="countNum"></span></div>
 <div id="flash"></div>
+<div id="nextBanner" class="next-banner hidden"><div class="nb"><i></i><i></i><i></i><i></i><i></i><i></i><small>📸 Nice one!</small>Get ready for the next shot!</div></div>
 <div id="toast"></div>
 
 <script>
@@ -444,14 +487,43 @@ document.querySelectorAll('[data-exit]').forEach(b => b.addEventListener('click'
   if (w.length) { $('#warnBox').innerHTML = w.join('<br><br>'); view($('#warnBox'), true); }
 })();
 
-// Keep the screen awake while a mode is running
+/* ---------- Keep the screen awake for N hours after the last activity ----------
+   Uses the Screen Wake Lock API, plus a tiny silent looping video as a backup
+   (iOS keeps the screen on while a video is playing). */
 let role = null;
-async function keepAwake() {
-  try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
+const NOSLEEP_MP4 = 'data:video/mp4;base64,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bWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTEgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEgc2NlbmVjdXQ9NDAgaW50cmFfcmVmcmVzaD0wIHJjX2xvb2thaGVhZD0xMCByYz1jcmYgbWJ0cmVlPTEgY3JmPTIzLjAgcWNvbXA9MC42MCBxcG1pbj0wIHFwbWF4PTY5IHFwc3RlcD00IGlwX3JhdGlvPTEuNDAgYXE9MToxLjAwAIAAAAAOZYiEBn///w9FAAFPf4ABGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAHARggBwAAAAVBmiAY9QEYIAcBGCAHARggBwEYIAcBGCAHARggBwEYIAcBGCAH';
+const awake = { hours: 8, until: 0, timer: null, lock: null, video: null };
+function stayAwake(hours) {
+  if (hours) awake.hours = Math.max(1, Math.min(10, +hours));
+  awake.until = Date.now() + awake.hours * 3600e3;
+  clearTimeout(awake.timer);
+  awake.timer = setTimeout(releaseAwake, awake.hours * 3600e3);
+  acquireAwake();
+}
+async function acquireAwake() {
+  if (Date.now() > awake.until) return;
+  try {
+    if ('wakeLock' in navigator && (!awake.lock || awake.lock.released))
+      awake.lock = await navigator.wakeLock.request('screen');
+  } catch (e) {}
+  if (!awake.video) {
+    const v = document.createElement('video');
+    v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    v.muted = true; v.loop = true; v.src = NOSLEEP_MP4;
+    v.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.01;left:0;bottom:0;pointer-events:none;z-index:-1';
+    document.body.appendChild(v);
+    awake.video = v;
+  }
+  if (awake.video.paused) awake.video.play().catch(() => {});
+}
+function releaseAwake() {
+  try { awake.lock && awake.lock.release(); } catch (e) {}
+  awake.lock = null;
+  if (awake.video) awake.video.pause();
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible' || !role) return;
-  keepAwake();
+  acquireAwake();
   if (role === 'cam') checkCameraAlive();
   if (role === 'booth') { const v = $('#remoteVideo'); if (v.srcObject && v.paused) v.play().catch(() => {}); }
 });
@@ -463,6 +535,11 @@ function showCount(n) {
   view(c, true);
   const s = $('#countNum'); s.textContent = n;
   s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+}
+function showNextBanner(on) {
+  const b = $('#nextBanner');
+  if (on) { b.classList.remove('show'); view(b, true); void b.offsetWidth; b.classList.add('show'); }
+  else { b.classList.remove('show'); view(b, false); }
 }
 function flash() {
   const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
@@ -571,6 +648,25 @@ function fontCss(L, px) {
   return `${italic} ${weight} ${px}px ${fontStack(L.font)}`;
 }
 // Footer height (in px) for a given scale; strip width 1200 = scale 1
+let decorImg = null;                       // decoration image (loaded from settings)
+const hasBelow = () => !!decorImg && settings.decorPlace === 'below';
+const BAND_GAP = 36;
+function bottomHeight(scale) {
+  return (hasBelow() ? Math.round((settings.decorSize + BAND_GAP) * scale) : 0) + footerHeight(scale);
+}
+function paintPaper(ctx, w, h) {
+  ctx.fillStyle = settings.paper; ctx.fillRect(0, 0, w, h);
+  if (decorImg && settings.decorPlace === 'border') drawCover(ctx, decorImg, 0, 0, w, h, false);
+}
+function drawBottom(ctx, W, top, scale) {
+  if (hasBelow()) {
+    const bh = settings.decorSize * scale, bw = W * 0.9;
+    const [iw, ih] = srcSize(decorImg), k = Math.min(bw / iw, bh / ih), dw = iw * k, dh = ih * k;
+    ctx.drawImage(decorImg, (W - dw) / 2, top + BAND_GAP * scale + (bh - dh) / 2, dw, dh);
+    top += (settings.decorSize + BAND_GAP) * scale;
+  }
+  drawFooter(ctx, W, top, scale);
+}
 function footerHeight(scale) {
   return Math.round((44 + settings.l1.size * 1.3 + 14 + settings.l2.size * 1.3 + 44) * scale);
 }
@@ -593,36 +689,68 @@ function drawFooter(ctx, W, top, scale) {
   });
   ctx.restore();
 }
-function compose(shots, mode) {
+// Centre-crop an image/canvas to a given width:height ratio (matches the iPad's object-fit:cover view)
+function cropToAspect(src, aspect) {
+  const [sw, sh] = srcSize(src);
+  if (!aspect || !sw || !sh) return src;
+  let cw = sw, ch = sh;
+  if (sw / sh > aspect) cw = Math.round(sh * aspect); else ch = Math.round(sw / aspect);
+  if (cw === sw && ch === sh) return src;
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  c.getContext('2d').drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, cw, ch);
+  return c;
+}
+function compose(shots, mode, aspect) {
   const c = document.createElement('canvas'), ctx = c.getContext('2d');
-  const PAPER = settings.paper;
   if (mode === 'single') {
     const s = shots[0];
     let [w, h] = srcSize(s.src);
     const k = Math.min(1, 2400 / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
-    const b = Math.round(Math.min(w, h) * 0.045), scale = (w + 2 * b) / 1200, foot = footerHeight(scale);
+    const b = Math.round(Math.min(w, h) * 0.045), scale = (w + 2 * b) / 1200, foot = bottomHeight(scale);
     c.width = w + 2 * b; c.height = h + b + foot;
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, c.width, c.height);
+    paintPaper(ctx, c.width, c.height);
     drawCover(ctx, s.src, b, b, w, h, s.mirror);
-    drawFooter(ctx, c.width, b + h, scale);
+    drawBottom(ctx, c.width, b + h, scale);
   } else {
-    const [w0, h0] = srcSize(shots[0].src), portrait = h0 > w0;
-    const W = 1200, pad = 56, fw = W - 2 * pad, fh = Math.round(portrait ? fw : fw * 3 / 4), gap = 36, foot = footerHeight(1);
+    const [w0, h0] = srcSize(shots[0].src), frameAspect = aspect || (w0 / h0);   // same shape as the iPad screen
+    const W = 1200, pad = 56, fw = W - 2 * pad, fh = Math.round(fw / frameAspect), gap = 36, foot = bottomHeight(1);
     c.width = W; c.height = pad + 4 * fh + 3 * gap + foot;
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, c.width, c.height);
+    paintPaper(ctx, c.width, c.height);
     shots.forEach((s, i) => {
       const y = pad + i * (fh + gap);
       drawCover(ctx, s.src, pad, y, fw, fh, s.mirror);
     });
-    drawFooter(ctx, W, pad + 4 * fh + 3 * gap, 1);
+    drawBottom(ctx, W, pad + 4 * fh + 3 * gap, 1);
   }
+  return c;
+}
+
+// mirror / 180° rotation / digital zoom for a <video> element
+function setVideoTransform(v, mirror, rot, zoom) {
+  const t = [];
+  if (mirror) t.push('scaleX(-1)');
+  if (rot) t.push(`rotate(${rot}deg)`);
+  if (zoom && zoom !== 1) t.push(`scale(${zoom})`);
+  v.style.transform = t.join(' ');
+}
+// Copy a video frame, cropped for digital zoom and turned upright if needed
+function captureFrame(v, rot, dz) {
+  const sw = v.videoWidth, sh = v.videoHeight;
+  if (!sw) return null;
+  dz = Math.max(1, dz || 1);
+  const cw = Math.round(sw / dz), ch = Math.round(sh / dz), cx = (sw - cw) / 2, cy = (sh - ch) / 2;
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const x = c.getContext('2d');
+  if (rot === 180) { x.translate(cw, ch); x.rotate(Math.PI); }
+  x.drawImage(v, cx, cy, cw, ch, 0, 0, cw, ch);
   return c;
 }
 
 /* =====================================================================
    CAMERA MODE (iPhone)
    ===================================================================== */
-const cam = { stream: null, peer: null, conn: null, call: null, facing: 'environment', code: '', retry: null, active: false, flipping: false, resultBlob: null };
+const cam = { stream: null, peer: null, conn: null, call: null, facing: 'environment', code: '', retry: null, active: false, flipping: false, resultBlob: null,
+              zoom: 1.5, dz: 1, rotMode: 'auto', autoRot: 0, rot: 0 };
 
 $('#goCam').addEventListener('click', () => {
   showScreen('cam');
@@ -646,12 +774,14 @@ $('#camStart').addEventListener('click', async () => {
   if (code.length !== 4) { msg.textContent = 'Enter the 4-digit code from the booth.'; return; }
   if (!hasPeer()) { msg.textContent = 'PeerJS did not load — this page needs internet for pairing.'; return; }
   btn.disabled = true; msg.textContent = 'Starting camera…';
+  const motion = requestOrientation();             // must start inside the tap (iOS permission prompt)
   try { await startCamera(); }                     // getUserMedia inside the tap = iOS-friendly
   catch (e) { btn.disabled = false; msg.textContent = camErr(e); return; }
 
+  motion.then(ok => { if (ok) watchOrientation(); });
   cam.code = code; cam.active = true; role = 'cam';
   localStorage.setItem('pb-code', code);
-  keepAwake();
+  stayAwake(+localStorage.getItem('pb-awake') || 8);
   view($('#camSetup'), false); view($('#camLive'), true);
   camPill('Connecting to booth ' + code + '…');
 
@@ -677,7 +807,6 @@ async function startCamera() {
   cam.stream = stream;
   const v = $('#localVideo');
   v.srcObject = stream;
-  v.classList.toggle('mirror', cam.facing === 'user');
   v.play().catch(() => {});
   const track = stream.getVideoTracks()[0];
   track.addEventListener('ended', () => { if (cam.active && cam.stream === stream) setTimeout(restartCamera, 600); });
@@ -686,7 +815,64 @@ async function startCamera() {
     const sender = cam.call.peerConnection.getSenders().find(s => !s.track || s.track.kind === 'video');
     if (sender) { try { await sender.replaceTrack(track); } catch (e) { scheduleRetry('Refreshing video…'); } }
   }
+  await applyZoom();
   return stream;
+}
+
+/* ---------- Zoom: hardware zoom where Safari offers it, otherwise digital crop ---------- */
+function applyLocalTransform() {
+  setVideoTransform($('#localVideo'), cam.facing === 'user', 0, cam.dz);
+}
+function sendView() { camSend({ t: 'view', rot: cam.rot, dz: cam.dz }); }
+async function applyZoom() {
+  const track = cam.stream && cam.stream.getVideoTracks()[0];
+  const want = Math.max(1, +cam.zoom || 1);
+  let hw = 1;
+  if (track) {
+    try {
+      const caps = track.getCapabilities ? track.getCapabilities() : {};
+      if (caps && caps.zoom && caps.zoom.max) {
+        const z = Math.min(Math.max(want, caps.zoom.min || 1), caps.zoom.max);
+        await track.applyConstraints({ advanced: [{ zoom: z }] });
+        const got = track.getSettings ? track.getSettings().zoom : z;
+        hw = got || z;
+      }
+    } catch (e) { hw = 1; }
+  }
+  cam.dz = Math.max(1, want / hw);
+  applyLocalTransform();
+  sendView();
+}
+
+/* ---------- Upside-down detection (iPhone held with the lens at the bottom) ---------- */
+function requestOrientation() {
+  try {
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function')
+      return DeviceOrientationEvent.requestPermission().then(r => r === 'granted').catch(() => false);
+  } catch (e) {}
+  return Promise.resolve(!!window.DeviceOrientationEvent);
+}
+function screenAngle() {
+  if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+  return window.orientation || 0;
+}
+let orientationWatching = false;
+function watchOrientation() {
+  if (orientationWatching) return; orientationWatching = true;
+  window.addEventListener('deviceorientation', e => {
+    if (e.beta == null) return;
+    // sin(beta) = how much the phone's top edge points up (+1) or down (-1)
+    const upY = Math.sin(e.beta * Math.PI / 180);
+    let r = cam.autoRot;
+    if (screenAngle() % 180 !== 0) r = 0;            // landscape: Safari already rotates the picture
+    else if (upY < -0.55) r = 180;                   // top edge pointing down → upside down
+    else if (upY > 0.55) r = 0;
+    if (r !== cam.autoRot) { cam.autoRot = r; updateRot(); }
+  });
+}
+function updateRot() {
+  const r = cam.rotMode === 'flip' ? 180 : cam.rotMode === 'off' ? 0 : cam.autoRot;
+  if (r !== cam.rot) { cam.rot = r; sendView(); }
 }
 async function restartCamera() {
   try { await startCamera(); } catch (e) { toast('Camera stopped — tap the switch button to restart'); }
@@ -747,6 +933,7 @@ function camConnect() {
   conn.on('open', () => {
     if (cam.conn !== conn) return;
     conn.send({ t: 'hello', f: cam.facing });
+    conn.send({ t: 'view', rot: cam.rot, dz: cam.dz });
     camPill('Connected — starting video…');
     const call = cam.peer.call(target, cam.stream);
     cam.call = call;
@@ -787,8 +974,14 @@ function onCamData(m) {
   switch (m.t) {
     case 'count':  if (m.n) view($('#camResult'), false); showCount(m.n); break;
     case 'flash':  flash(); break;
-    case 'snap':   captureAndSend(m.id); break;
+    case 'snap':   captureAndSend(m.id); stayAwake(); break;
     case 'useBack': useBackCamera(); break;
+    case 'cfg':
+      if (m.zoom) cam.zoom = m.zoom;
+      if (m.rotMode) cam.rotMode = m.rotMode;
+      if (m.awakeHours) { localStorage.setItem('pb-awake', m.awakeHours); stayAwake(m.awakeHours); }
+      updateRot(); applyZoom();
+      break;
     case 'status': $('#camBanner').textContent = m.text || ''; break;
     case 'img': {
       const url = takeChunk(m);
@@ -802,9 +995,7 @@ function onCamData(m) {
 async function captureAndSend(id) {
   const v = $('#localVideo'), conn = cam.conn;
   if (!v.videoWidth || !conn) return;
-  const c = document.createElement('canvas');
-  c.width = v.videoWidth; c.height = v.videoHeight;
-  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+  const c = captureFrame(v, cam.rot, cam.dz);       // upright + zoomed, at full camera resolution
   const url = c.toDataURL('image/jpeg', 0.92);
   try { await sendImage(conn, id, url, { f: cam.facing }); } catch (e) {}
 }
@@ -823,6 +1014,7 @@ $('#camClose').addEventListener('click', () => view($('#camResult'), false));
    ===================================================================== */
 const DEFAULT_SETTINGS = {
   line1: '', line2: '', paper: '#fbf8f2', showSecs: 15,
+  zoom: 1.5, rotMode: 'auto', decorPlace: 'border', decorSize: 220, awakeHours: 8,
   l1: { color: '#1d1b18', font: 'Helvetica Neue', style: 'bold', size: 62 },
   l2: { color: '#6f6a61', font: 'Helvetica Neue', style: 'normal', size: 34 }
 };
@@ -848,7 +1040,7 @@ function newCode() { return String(Math.floor(1000 + Math.random() * 9000)); }
 $('#boothStart').addEventListener('click', () => {
   if (!hasPeer()) { boothMsg('PeerJS did not load — this page needs internet for pairing.'); return; }
   role = 'booth';
-  keepAwake();
+  stayAwake(settings.awakeHours);
   $('#remoteVideo').play().catch(() => {});   // prime media playback inside a user gesture
   $('#boothStart').disabled = true;
   const saved = localStorage.getItem('pb-booth-code');
@@ -905,6 +1097,7 @@ function onBoothConn(conn) {
   if (booth.conn && booth.conn !== conn) { const old = booth.conn; booth.conn = null; try { old.close(); } catch (e) {} }
   booth.conn = conn;
   conn.on('open', () => {
+    sendCfg();
     if (!booth.live) boothMsg('Camera connected — waiting for video…');
   });
   conn.on('data', m => onBoothData(m));
@@ -928,7 +1121,7 @@ function attachRemote(stream) {
   const v = $('#remoteVideo');
   if (v.srcObject !== stream) v.srcObject = stream;
   v.muted = true;
-  v.classList.toggle('mirror', booth.facing === 'user');
+  applyRemoteTransform();
   booth.live = true;
   view($('#boothSetup'), false); view($('#boothWait'), false); view($('#boothLive'), true);
   v.play().catch(() => {});      // muted video normally autoplays; "Tap to Start" retries inside a gesture
@@ -944,18 +1137,25 @@ function cameraGone() {
   dropCamera();
   booth.live = false; booth.abort = true;
   $('#remoteVideo').srcObject = null;
-  showCount(0); $('#boothBanner').textContent = '';
+  showCount(0); showNextBanner(false); $('#boothBanner').textContent = '';
   if ($('#boothResult').classList.contains('hidden')) showBoothWait();
   boothMsg('Camera disconnected — waiting for it to reconnect…');
 }
 
+function applyRemoteTransform() {
+  setVideoTransform($('#remoteVideo'), booth.facing === 'user', booth.rot || 0, booth.dz || 1);
+}
+function sendCfg() { boothSend({ t: 'cfg', zoom: settings.zoom, rotMode: settings.rotMode, awakeHours: settings.awakeHours }); }
 function boothSend(m) { if (booth.conn && booth.conn.open) { try { booth.conn.send(m); } catch (e) {} } }
 
 function onBoothData(m) {
   if (!m || !m.t) return;
   if (m.t === 'hello' || m.t === 'facing') {
     booth.facing = m.f;
-    $('#remoteVideo').classList.toggle('mirror', m.f === 'user');
+    applyRemoteTransform();
+  } else if (m.t === 'view') {
+    booth.rot = m.rot || 0; booth.dz = m.dz || 1;
+    applyRemoteTransform();
   } else if (m.t === 'trigger') {
     startSession();
   } else if (m.t === 'img') {
@@ -992,14 +1192,7 @@ function waitHiRes(id, ms) {
     booth.pending[id] = v => { clearTimeout(t); res(v); };
   });
 }
-function grabFrame() {
-  const v = $('#remoteVideo');
-  if (!v.videoWidth) return null;
-  const c = document.createElement('canvas');
-  c.width = v.videoWidth; c.height = v.videoHeight;
-  c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-  return c;
-}
+function grabFrame() { return captureFrame($('#remoteVideo'), booth.rot || 0, booth.dz || 1); }
 function setBanner(text) { $('#boothBanner').textContent = text; boothSend({ t: 'status', text }); }
 
 async function startSession() {
@@ -1009,6 +1202,7 @@ async function startSession() {
   document.body.classList.add('shooting');
   boothSend({ t: 'useBack' });              // every session uses the iPhone's back camera
   const mode = booth.mode, total = mode === 'strip' ? 4 : 1;
+  const lv = $('#remoteVideo'), aspect = (lv.clientWidth && lv.clientHeight) ? lv.clientWidth / lv.clientHeight : 0;
   const shots = [];
   try {
     for (let i = 0; i < total; i++) {
@@ -1028,16 +1222,22 @@ async function startSession() {
       const f = booth.facing;
       boothSend({ t: 'flash' }); flash();
       shots.push({ hi, low, f });
-      if (i < total - 1) await sleep(700);   // let the flash fade before the next countdown
+      if (i < total - 1) {                       // 2-second pause between shots
+        await sleep(450);                         // let the flash fade first
+        showNextBanner(true);
+        await sleep(2000);
+        showNextBanner(false);
+      }
     }
     setBanner('');
     view($('#developing'), true);
     const frames = await Promise.all(shots.map(async s => {
       const h = await s.hi;
-      return h ? { src: h.img, mirror: h.f === 'user' } : { src: s.low, mirror: s.f === 'user' };
+      return h ? { src: cropToAspect(h.img, aspect), mirror: h.f === 'user' }
+               : { src: cropToAspect(s.low, aspect), mirror: s.f === 'user' };
     }));
     if (frames.some(fr => !fr.src)) throw new Error('missing frame');
-    const canvas = compose(frames, mode);
+    const canvas = compose(frames, mode, aspect);
     const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.92));
     if (!blob) throw new Error('encode failed');
     showBoothResult(blob, canvas);
@@ -1046,6 +1246,7 @@ async function startSession() {
   } finally {
     booth.busy = false;
     showCount(0); setBanner(''); boothSend({ t: 'count', n: 0 });
+    showNextBanner(false);
     view($('#developing'), false);
     document.body.classList.remove('shooting');
   }
@@ -1090,6 +1291,7 @@ async function finishResult() {
 }
 
 function resetForNext() {
+  stayAwake();                               // activity: restart the stay-awake timer
   booth.showing = false;
   view($('#boothResult'), false);
   booth.mode = 'strip';
@@ -1164,6 +1366,47 @@ async function setBackground(blob) {
 }
 loadBackground();
 
+/* ---------- Decoration image (border or below the photos) ---------- */
+let decorUrl = null;
+async function loadDecor() {
+  let rec = null;
+  try { rec = await dbTx(SETTINGS, 'readonly', st => st.get('decor')); } catch (e) {}
+  if (decorUrl) { URL.revokeObjectURL(decorUrl); decorUrl = null; }
+  decorImg = null;
+  if (rec && rec.buf) {
+    decorUrl = URL.createObjectURL(new Blob([rec.buf], { type: rec.type || 'image/png' }));
+    try { decorImg = await loadImage(decorUrl); } catch (e) { decorImg = null; }
+  }
+  $('#decorPreview').style.backgroundImage = decorUrl ? `url("${decorUrl}")` : '';
+  drawFooterPreview();
+}
+async function setDecor(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await loadImage(url);
+    const k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const type = file.type === 'image/png' ? 'image/png' : 'image/jpeg';   // keep PNG transparency
+    const out = await new Promise(r => c.toBlob(r, type, 0.92));
+    const buf = await out.arrayBuffer();
+    await dbTx(SETTINGS, 'readwrite', st => st.put({ buf, type }, 'decor'));
+    await loadDecor();
+  } catch (e) { console.warn(e); toast('Could not use that image'); }
+  finally { URL.revokeObjectURL(url); }
+}
+$('#decorFile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) setDecor(f);
+  e.target.value = '';
+});
+$('#decorRemove').addEventListener('click', async () => {
+  await dbTx(SETTINGS, 'readwrite', st => st.delete('decor')).catch(() => {});
+  await loadDecor();
+});
+loadDecor();
+
 $('#gearBtn').addEventListener('click', () => {
   if (booth.busy || booth.showing) return;
   $('#pinInput').value = ''; $('#pinErr').textContent = '';
@@ -1198,6 +1441,13 @@ function fillSettingsForm() {
   });
   $('#showSecs').value = settings.showSecs;
   $('#showSecsVal').textContent = settings.showSecs + ' s';
+  $('#awakeHours').value = settings.awakeHours;
+  $('#awakeHoursVal').textContent = settings.awakeHours + ' h';
+  $('#zoomRange').value = settings.zoom; $('#zoomVal').textContent = (+settings.zoom).toFixed(1) + '×';
+  $('#rotMode').value = settings.rotMode;
+  $('#decorPlace').value = settings.decorPlace;
+  $('#decorSize').value = settings.decorSize; $('#decorSizeVal').textContent = settings.decorSize;
+  view($('#decorSizeRow'), settings.decorPlace === 'below');
 }
 function readSettingsForm() {
   settings.line1 = $('#line1Input').value; settings.line2 = $('#line2Input').value;
@@ -1210,18 +1460,30 @@ function readSettingsForm() {
   });
   settings.showSecs = +$('#showSecs').value;
   $('#showSecsVal').textContent = settings.showSecs + ' s';
+  const camChanged = settings.zoom !== +$('#zoomRange').value || settings.rotMode !== $('#rotMode').value ||
+                     settings.awakeHours !== +$('#awakeHours').value;
+  if (settings.awakeHours !== +$('#awakeHours').value) {
+    settings.awakeHours = +$('#awakeHours').value; stayAwake(settings.awakeHours);
+  }
+  $('#awakeHoursVal').textContent = settings.awakeHours + ' h';
+  settings.zoom = +$('#zoomRange').value; $('#zoomVal').textContent = settings.zoom.toFixed(1) + '×';
+  settings.rotMode = $('#rotMode').value;
+  settings.decorPlace = $('#decorPlace').value;
+  settings.decorSize = +$('#decorSize').value; $('#decorSizeVal').textContent = settings.decorSize;
+  view($('#decorSizeRow'), settings.decorPlace === 'below');
+  if (camChanged) sendCfg();
   saveSettings();
   drawFooterPreview();
 }
 function drawFooterPreview() {
-  const c = $('#footPreview'), h = footerHeight(1);
+  const c = $('#footPreview'), h = bottomHeight(1);
   c.width = 1200; c.height = h;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = settings.paper; ctx.fillRect(0, 0, 1200, h);
-  drawFooter(ctx, 1200, 0, 1);
+  paintPaper(ctx, 1200, h);
+  drawBottom(ctx, 1200, 0, 1);
 }
 ['line1Input', 'line2Input', 'paperColor', 'l1Color', 'l1Font', 'l1Style', 'l1Size',
- 'l2Color', 'l2Font', 'l2Style', 'l2Size', 'showSecs'].forEach(id => {
+ 'l2Color', 'l2Font', 'l2Style', 'l2Size', 'showSecs', 'zoomRange', 'rotMode', 'decorPlace', 'decorSize', 'awakeHours'].forEach(id => {
   $('#' + id).addEventListener('input', readSettingsForm);
   $('#' + id).addEventListener('change', readSettingsForm);
 });
