@@ -133,10 +133,11 @@ h1{font-size:clamp(54px,12vw,120px);font-weight:900;letter-spacing:-.03em;line-h
 .spacer{flex:1}
 .badge{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.5);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
 .banner{position:absolute;left:calc(22px + var(--sal));top:calc(16px + var(--sat));z-index:6;
-  color:#fff;background:none;white-space:nowrap;transform:rotate(-3deg);transform-origin:left center;
+  white-space:nowrap;transform:rotate(-3deg);transform-origin:left center;
   font-family:"Marker Felt","Chalkboard SE","Comic Sans MS",cursive;font-weight:700;
-  font-size:clamp(26px,3.6vw,44px);letter-spacing:.01em;
-  text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.9)}
+  font-size:clamp(34px,4.7vw,57px);letter-spacing:.01em;
+  background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6)) drop-shadow(0 0 6px rgba(0,0,0,.55))}
 .banner:empty{display:none}
 
 .cam-controls{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
@@ -202,7 +203,20 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 .zoom-preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .zoom-preview span{position:relative;color:var(--muted);font-size:14px;padding:0 20px;text-align:center}
 .sub-h{color:var(--text)!important;font-weight:700;font-size:16px!important;margin-top:4px}
-.err{color:#ff8b7a;font-size:15px;min-height:20px;text-align:center}
+.sheet .btn.primary,.gallery .btn.primary{background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);border:2px solid rgba(255,255,255,.6);color:#fff;
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 0 3px rgba(0,0,0,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.sheet .field:focus{border-color:#4da3ff}
+.sheet input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:32px}
+.sheet input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff)}
+.sheet input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff)}
+.sheet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;
+  background:#fff;border:3px solid #4da3ff;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.sheet input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #4da3ff}
+.strip-prev{flex-shrink:0;position:relative;display:flex;justify-content:center;align-items:center;min-height:140px;padding:6px 0}
+.strip-prev canvas{display:block;max-width:100%;max-height:380px;width:auto;height:auto;box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.x-btn{position:absolute;top:0;right:0;width:42px;height:42px;border-radius:50%;background:#e5383b;color:#fff;
+  font-size:22px;font-weight:900;line-height:1;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.err{color:#ffd23d;font-size:15px;min-height:20px;text-align:center}
 .ctl-group{flex:1 1 0;display:flex}
 .ctl-group.right{justify-content:flex-end}
 .seg{display:flex;background:rgba(0,0,0,.55);border-radius:14px;padding:4px;border:1px solid rgba(255,255,255,.12)}
@@ -272,9 +286,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 .result{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
   padding:calc(6px + var(--sat)) calc(6px + var(--sar)) calc(10px + var(--sab)) calc(6px + var(--sal))}
 .result img{max-width:100%;max-height:calc(100% - 80px);min-height:0;width:auto;height:auto;object-fit:contain;display:block;-webkit-touch-callout:default}
-.auto-chip{flex:none;width:280px;max-width:90vw;text-align:center;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;
-  display:flex;flex-direction:column;gap:8px}
+.auto-chip{flex:none;width:min(420px,70vw);padding:6px 0}
+.auto-chip .auto-bar{height:14px;border-radius:7px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.auto-chip .auto-bar i{background:linear-gradient(90deg,#ffd23d,#7dff9f 25%,#00e0c6 50%,#4da3ff 75%,#b388ff);background-size:min(420px,70vw) 100%;border-radius:7px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
 </style>
 </head>
 <body>
@@ -389,7 +404,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
   <div id="boothResult" class="result hidden">
     <img id="boothResultImg" alt="Your photo">
     <div class="auto-chip">
-      <div id="autoStatus" class="auto-status">Saving in 15s…</div>
+      <div id="autoStatus" class="auto-status hidden"></div>
       <div class="auto-bar"><i id="autoBar"></i></div>
     </div>
   </div>
@@ -428,26 +443,38 @@ input[type=range]{width:100%;accent-color:var(--accent);height:30px}
 
       <h4>Start screen background</h4>
       <div id="bgPreview" class="bg-preview"></div>
-      <label class="btn primary" style="cursor:pointer">Choose from iPad Photos…
+      <label class="set-row">Background style<select id="bgMode" class="field">
+        <option value="photo">Photo from the iPad</option>
+        <option value="color">Solid color</option>
+        <option value="gradient">Gradient</option>
+      </select></label>
+      <label id="bgPhotoRow" class="btn primary" style="cursor:pointer">Choose from iPad Photos…
         <input id="bgFile" type="file" accept="image/*" hidden>
       </label>
-      <p style="color:var(--muted);font-size:14px">Or tap a photo saved by the booth:</p>
-      <div id="bgPickGrid" class="pick-grid"></div>
-      <button id="bgReset" class="btn">Use Default Background</button>
+      <div id="bgColorRow" class="set-grid">
+        <label id="bg1Label">Color<input id="bg1" type="color"></label>
+        <label id="bg2Wrap">Second color<input id="bg2" type="color"></label>
+      </div>
+      <label id="bgDirRow" class="set-row">Gradient direction<select id="bgDir" class="field">
+        <option value="diagonal">Diagonal</option>
+        <option value="vertical">Top to bottom</option>
+        <option value="horizontal">Left to right</option>
+        <option value="radial">From the center</option>
+      </select></label>
 
       <h4>Photo strip design</h4>
       <label class="set-row inline">Strip background color<input id="paperColor" type="color"></label>
-      <p class="sub-h">Decoration image</p>
-      <div id="decorPreview" class="bg-preview" style="background-size:contain;background-color:#fff"></div>
-      <label class="btn primary" style="cursor:pointer">Choose Image from iPad Photos…
+      <p class="sub-h">Photo strip graphic</p>
+      <div class="strip-prev"><canvas id="stripPreview"></canvas>
+        <button id="decorClear" class="x-btn hidden" aria-label="Remove photo strip graphic">✕</button></div>
+      <label class="btn primary" style="cursor:pointer">Choose Graphic from iPad Photos…
         <input id="decorFile" type="file" accept="image/*" hidden>
       </label>
       <label class="set-row">Placement<select id="decorPlace" class="field">
         <option value="border">Around the entire border</option>
         <option value="below">Below the photos only</option>
       </select></label>
-      <label class="set-row" id="decorSizeRow">Image height (below the photos)<div class="range-row"><input id="decorSize" type="range" min="60" max="500" step="10"><span id="decorSizeVal"></span></div></label>
-      <button id="decorRemove" class="btn">Remove Decoration Image</button>
+      <label class="set-row" id="decorSizeRow">Graphic height (below the photos)<div class="range-row"><input id="decorSize" type="range" min="60" max="500" step="10"><span id="decorSizeVal"></span></div></label>
 
       <div class="line-box">
         <b>Text line 1</b>
@@ -1200,6 +1227,7 @@ $('#camClose').addEventListener('click', () => view($('#camResult'), false));
 const DEFAULT_SETTINGS = {
   line1: '', line2: '', paper: '#fbf8f2', showSecs: 15,
   zoom: 1.5, rotMode: 'auto', decorPlace: 'border', decorSize: 220, awakeHours: 8,
+  bgMode: 'auto', bg1: '#4c1d95', bg2: '#0e7490', bgDir: 'diagonal',
   l1: { color: '#1d1b18', font: 'Helvetica Neue', style: 'bold', size: 62 },
   l2: { color: '#6f6a61', font: 'Helvetica Neue', style: 'normal', size: 34 }
 };
@@ -1414,7 +1442,7 @@ async function startSession() {
     // "Get ready!" right after Tap to Start
     setBanner(total > 1 ? `Photo 1 of ${total}` : 'Get ready!');
     showFunBanner('Get ready!', total > 1 ? '4 photos coming up' : 'Here we go!');
-    await sleep(2000);
+    await sleep(4000);
     hideFunBanner();
     if (booth.abort) throw new Error('abort');
     for (let i = 0; i < total; i++) {
@@ -1439,7 +1467,7 @@ async function startSession() {
         if (booth.abort) throw new Error('abort');
         setBanner(`Photo ${i + 2} of ${total}`);
         showFunBanner(nextBannerMessage(), `${pick(BANNER_SUBS)} · Photo ${i + 2} of ${total}`);
-        await sleep(2000);
+        await sleep(4000);                        // between-shot banner stays up 4 seconds
         hideFunBanner();
       }
     }
@@ -1557,9 +1585,25 @@ async function loadBackground() {
   try { rec = await dbTx(SETTINGS, 'readonly', st => st.get('bg')); } catch (e) {}
   if (bgUrl) { URL.revokeObjectURL(bgUrl); bgUrl = null; }
   if (rec && rec.buf) bgUrl = URL.createObjectURL(new Blob([rec.buf], { type: rec.type || 'image/jpeg' }));
-  const css = bgUrl ? `url("${bgUrl}")` : '';
-  $('#idle').style.backgroundImage = css;          // '' falls back to the default gradient
-  $('#bgPreview').style.backgroundImage = css || getComputedStyle($('#idle')).backgroundImage;
+  applyBackground();
+}
+const bgModeNow = () => settings.bgMode === 'auto' ? (bgUrl ? 'photo' : 'gradient') : settings.bgMode;
+function applyBackground() {
+  const mode = bgModeNow();
+  const dirs = { diagonal: 'linear-gradient(135deg,', vertical: 'linear-gradient(180deg,', horizontal: 'linear-gradient(90deg,', radial: 'radial-gradient(circle at center,' };
+  let image = 'none', color = settings.bg1;
+  if (mode === 'photo' && bgUrl) image = `url("${bgUrl}")`;
+  else if (mode === 'gradient' || (mode === 'photo' && !bgUrl)) image = `${dirs[settings.bgDir] || dirs.diagonal}${settings.bg1},${settings.bg2})`;
+  [$('#idle'), $('#bgPreview')].forEach(el => {
+    el.style.backgroundColor = color; el.style.backgroundImage = image;
+    el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center';
+  });
+  // show only the controls that matter for the chosen style
+  view($('#bgPhotoRow'), mode === 'photo');
+  view($('#bgColorRow'), mode !== 'photo');
+  view($('#bg2Wrap'), mode === 'gradient');
+  view($('#bgDirRow'), mode === 'gradient');
+  $('#bg1Label').firstChild.textContent = mode === 'gradient' ? 'First color' : 'Color';
 }
 async function setBackground(blob) {
   // shrink to iPad screen size so storage stays small and drawing stays fast
@@ -1573,6 +1617,7 @@ async function setBackground(blob) {
     const out = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
     const buf = await out.arrayBuffer();
     await dbTx(SETTINGS, 'readwrite', st => st.put({ buf, type: 'image/jpeg' }, 'bg'));
+    settings.bgMode = 'photo'; saveSettings();
     await loadBackground();
     toast('Background updated');
   } catch (e) { console.warn(e); toast('Could not use that image'); }
@@ -1591,7 +1636,7 @@ async function loadDecor() {
     decorUrl = URL.createObjectURL(new Blob([rec.buf], { type: rec.type || 'image/png' }));
     try { decorImg = await loadImage(decorUrl); } catch (e) { decorImg = null; }
   }
-  $('#decorPreview').style.backgroundImage = decorUrl ? `url("${decorUrl}")` : '';
+  view($('#decorClear'), !!decorImg);
   drawFooterPreview();
 }
 async function setDecor(file) {
@@ -1615,7 +1660,7 @@ $('#decorFile').addEventListener('change', e => {
   if (f) setDecor(f);
   e.target.value = '';
 });
-$('#decorRemove').addEventListener('click', async () => {
+$('#decorClear').addEventListener('click', async () => {
   await dbTx(SETTINGS, 'readwrite', st => st.delete('decor')).catch(() => {});
   await loadDecor();
 });
@@ -1640,7 +1685,6 @@ $('#pinInput').addEventListener('input', e => {
 });
 $('#pinCancel').addEventListener('click', () => { $('#pinInput').blur(); view($('#pinModal'), false); });
 
-let pickUrls = [];
 document.querySelectorAll('.font-select').forEach(sel => {
   sel.innerHTML = FONTS.map(([n, stack]) => `<option value="${n}" style="font-family:${stack.replace(/"/g, "'")}">${n}</option>`).join('');
 });
@@ -1663,6 +1707,7 @@ function fillSettingsForm() {
   $('#decorPlace').value = settings.decorPlace;
   $('#decorSize').value = settings.decorSize; $('#decorSizeVal').textContent = settings.decorSize;
   view($('#decorSizeRow'), settings.decorPlace === 'below');
+  $('#bgMode').value = bgModeNow(); $('#bg1').value = settings.bg1; $('#bg2').value = settings.bg2; $('#bgDir').value = settings.bgDir;
 }
 function readSettingsForm() {
   settings.line1 = $('#line1Input').value; settings.line2 = $('#line2Input').value;
@@ -1687,10 +1732,35 @@ function readSettingsForm() {
   settings.decorSize = +$('#decorSize').value; $('#decorSizeVal').textContent = settings.decorSize;
   view($('#decorSizeRow'), settings.decorPlace === 'below');
   if (camChanged) sendCfg();
+  settings.bgMode = $('#bgMode').value; settings.bg1 = $('#bg1').value; settings.bg2 = $('#bg2').value; settings.bgDir = $('#bgDir').value;
+  applyBackground();
   saveSettings();
   drawFooterPreview();
 }
+/* Mini 4-photo strip showing paper colour, graphic and text exactly as they'll print */
+let stripPrevQueued = false;
+function placeholderShot(i, aspect) {
+  const w = 600, h = Math.round(w / aspect), c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#6b7280'); g.addColorStop(1, '#9ca3af');
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = 'rgba(255,255,255,.85)'; x.font = `700 ${Math.round(h * .22)}px -apple-system,Helvetica,sans-serif`;
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Photo ' + (i + 1), w / 2, h / 2);
+  return c;
+}
+function drawStripPreview() {
+  if (stripPrevQueued) return; stripPrevQueued = true;
+  requestAnimationFrame(() => {
+    stripPrevQueued = false;
+    const aspect = innerWidth / innerHeight || 4 / 3;
+    const full = compose([0, 1, 2, 3].map(i => ({ src: placeholderShot(i, aspect), mirror: false })), 'strip', aspect);
+    const pc = $('#stripPreview'), k = 300 / full.width;
+    pc.width = 300; pc.height = Math.round(full.height * k);
+    pc.getContext('2d').drawImage(full, 0, 0, pc.width, pc.height);
+  });
+}
 function drawFooterPreview() {
+  drawStripPreview();
   const c = $('#footPreview'), h = bottomHeight(1);
   c.width = 1200; c.height = h;
   const ctx = c.getContext('2d');
@@ -1698,7 +1768,7 @@ function drawFooterPreview() {
   drawBottom(ctx, 1200, 0, 1);
 }
 ['line1Input', 'line2Input', 'paperColor', 'l1Color', 'l1Font', 'l1Style', 'l1Size',
- 'l2Color', 'l2Font', 'l2Style', 'l2Size', 'showSecs', 'zoomRange', 'rotMode', 'decorPlace', 'decorSize', 'awakeHours'].forEach(id => {
+ 'l2Color', 'l2Font', 'l2Style', 'l2Size', 'showSecs', 'zoomRange', 'rotMode', 'decorPlace', 'decorSize', 'awakeHours', 'bgMode', 'bg1', 'bg2', 'bgDir'].forEach(id => {
   $('#' + id).addEventListener('input', readSettingsForm);
   $('#' + id).addEventListener('change', readSettingsForm);
 });
@@ -1709,27 +1779,12 @@ async function openSettings() {
   drawFooterPreview();
   await loadBackground();
   refreshGalCount();
-  // thumbnails of booth photos to pick as background
-  pickUrls.forEach(u => URL.revokeObjectURL(u)); pickUrls = [];
-  const grid = $('#bgPickGrid'); grid.innerHTML = '';
-  const items = await galleryAll().catch(() => []);
-  if (!items.length) grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);font-size:14px">No booth photos yet.</p>';
-  items.slice().reverse().slice(0, 60).forEach(it => {
-    const blob = new Blob([it.buf], { type: 'image/jpeg' }), u = URL.createObjectURL(blob); pickUrls.push(u);
-    const im = document.createElement('img'); im.src = u; im.alt = it.name;
-    im.addEventListener('click', () => setBackground(blob));
-    grid.appendChild(im);
-  });
   view($('#settingsModal'), true);
 }
 $('#bgFile').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0];
   if (f) setBackground(f);
   e.target.value = '';
-});
-$('#bgReset').addEventListener('click', async () => {
-  await dbTx(SETTINGS, 'readwrite', st => st.delete('bg')).catch(() => {});
-  await loadBackground(); toast('Default background restored');
 });
 $('#settingsDone').addEventListener('click', () => { readSettingsForm(); stopZoomPreview(); view($('#settingsModal'), false); });
 $('#exitBoothBtn').addEventListener('click', () => location.reload());
